@@ -1,0 +1,138 @@
+#result {
+  --poster-unit: min(1vw, max(.55vw, calc(100svh / 56.28)));
+  padding: 0;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+
+.result-poster {
+  margin-inline: 2.4vw 1.9vw;
+  padding-top: calc(3.55 * var(--poster-unit));
+}
+
+.poster-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(28.2%, calc(27 * var(--poster-unit)));
+  align-items: start;
+  gap: 1.25vw;
+  padding-bottom: calc(3.2 * var(--poster-unit));
+}
+
+.poster-label,
+#resultname {
+  margin: 0;
+  font-size: calc(6.15 * var(--poster-unit));
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -.027em;
+}
+
+#resultname {
+  margin-block: calc(.35 * var(--poster-unit)) calc(1.2 * var(--poster-unit));
+  font-size: calc(6.22 * var(--poster-unit));
+  overflow-wrap: anywhere;
+  outline: none;
+}
+
+#resultdesc,
+.poster-insights p {
+  margin: 0;
+  font-size: calc(2.6 * var(--poster-unit));
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+
+.poster-art {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  aspect-ratio: 3 / 2;
+}
+
+.poster-art span { background: var(--navy); }
+.poster-art span:nth-child(1) { border-top-right-radius: 100%; }
+.poster-art span:nth-child(2) { background: var(--coral); clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.poster-art span:nth-child(3) { border-bottom-right-radius: 100%; }
+.poster-art span:nth-child(4) { background: var(--coral); border-top-left-radius: 100%; }
+.poster-art span:nth-child(5) { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.poster-art span:nth-child(6) { background: var(--coral); border-bottom-left-radius: 100%; }
+
+.poster-insights {
+  display: grid;
+  grid-template-columns: 1fr 1.025fr;
+  border-top: 3px solid var(--navy);
+  padding-top: calc(1.8 * var(--poster-unit));
+}
+
+.poster-insights > div {
+  padding: 0 8.5% calc(1.25 * var(--poster-unit)) 4px;
+}
+
+.poster-insights > div + div {
+  border-left: 3px solid var(--navy);
+  padding-inline: 6.45% 7%;
+}
+
+.poster-insights h3 {
+  margin: 0 0 calc(1.1 * var(--poster-unit));
+  font-size: calc(3.35 * var(--poster-unit));
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -.027em;
+}
+
+.poster-footer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: calc(2.8 * var(--poster-unit)) calc(2.4 * var(--poster-unit));
+  gap: 16px;
+}
+
+.poster-actions { display: flex; gap: calc(2.2 * var(--poster-unit)); }
+
+.poster-actions button {
+  min-height: max(44px, calc(6 * var(--poster-unit)));
+  padding: 7px calc(3.25 * var(--poster-unit));
+  border: 3px solid var(--navy);
+  border-radius: max(8px, calc(1.2 * var(--poster-unit)));
+  color: var(--navy);
+  background: var(--sky);
+  font-weight: 700;
+  font-size: calc(2.75 * var(--poster-unit));
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+#copy { min-width: calc(21.15 * var(--poster-unit)); background: var(--coral); border-color: var(--coral); }
+#restart { min-width: calc(18.3 * var(--poster-unit)); }
+.poster-actions button:hover { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+.poster-note { margin: 0; font-size: calc(1.8 * var(--poster-unit)); letter-spacing: -.015em; }
+.poster-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.poster-details { padding: 0 0 32px; }
+.poster-details summary { cursor: pointer; width: fit-content; }
+.poster-details p { max-width: 65ch; }
+
+@media (max-width: 760px) {
+  .result-poster { margin-inline: 18px; padding-top: 26px; }
+  .poster-heading { grid-template-columns: 1fr; gap: 16px; padding-bottom: 20px; }
+  .poster-label { font-size: 22px; }
+  #resultname { font-size: clamp(36px, 9vw, 60px); margin-block: 6px 10px; }
+  .poster-art { width: min(180px, 50%); justify-self: end; }
+  #resultdesc, .poster-insights p { font-size: 17px; }
+  .poster-insights { grid-template-columns: 1fr; padding-top: 0; border-width: 2px; }
+  .poster-insights > div, .poster-insights > div + div { border-left: 0; padding: 16px 0; }
+  .poster-insights > div + div { border-top: 1px solid var(--navy); }
+  .poster-insights h3 { font-size: 23px; margin-bottom: 7px; }
+  .poster-footer { padding-block: 16px 24px; }
+  .poster-actions { flex-wrap: wrap; gap: 10px; }
+  .poster-actions button { font-size: 18px; padding-inline: 18px; border-width: 2px; }
+  #copy, #restart { min-width: 0; }
+  .poster-note { font-size: 14px; }
+}

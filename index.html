@@ -1,19 +1,126 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#B6DFED"><meta name="description" content="Explore how you respond at work in ten quick questions."><title>Work Patterns | What kind of person are you at work?</title>
 <style>
-:root{--sky:#B6DFED;--navy:#002941;--coral:#FD6E6E;--line:color-mix(in srgb,var(--navy) 32%,var(--sky))}
+:root{--sky:#B6DFED;--navy:#002941;--coral:#FD7B60;--line:color-mix(in srgb,var(--navy) 32%,var(--sky))}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sky);color:var(--navy);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:4px}a{color:var(--navy)}
-.shell{width:min(100% - 48px,1100px);margin:auto}.top{background:var(--sky);border-bottom:1px solid var(--line)}.top .shell{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:18px;font-weight:720;letter-spacing:-.045em;display:flex;align-items:center;gap:11px}.brandmark{height:12px;width:12px;border-radius:50%;background:var(--coral);border:1px solid var(--navy)}.topmeta{font-size:12px;color:var(--navy)}
+.shell{width:min(100% - 48px,1100px);margin:auto}
 .hero{min-height:calc(100svh - 146px);max-width:1100px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:85px;padding-bottom:110px}.hero>div:first-child{max-width:780px}.overline{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--navy)}h1{font-size:clamp(45px,6.7vw,83px);line-height:1.055;letter-spacing:-.07em;margin:25px 0 29px;font-weight:740;max-width:800px}h1 span{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:.095em;text-underline-offset:.12em}.lead{color:var(--navy);max-width:610px;font-size:19px;line-height:1.72;margin:0 0 6px}.underlead{font-size:19px;color:var(--navy);margin:0 0 37px}.primary{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;border:1px solid var(--navy);border-radius:6px;background:var(--navy);color:var(--sky);padding:15px 22px;font-weight:650;min-height:56px;transition:background .15s}.primary:hover{background:var(--coral);color:var(--navy)}.meta{font-size:13px;color:var(--navy);margin-top:22px}.honest{font-size:12px;line-height:1.72;color:var(--navy);max-width:605px;margin-top:35px}.illustration{display:none}
 .section{display:none;min-height:calc(100svh - 146px);background:var(--sky);padding:78px 0 90px}.section.active{display:block}#home.active{display:flex}.qwrap{max-width:720px;margin:auto}.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.qmeta{font-size:12px;font-weight:650;color:var(--navy)}.bar{margin-top:16px;height:3px;background:var(--line);overflow:hidden}.fill{height:100%;background:var(--navy);width:0;transition:width .2s ease}h2.question{font-size:clamp(30px,4.1vw,48px);line-height:1.19;letter-spacing:-.052em;font-weight:690;margin:40px 0 13px}.helper{font-size:14px;color:var(--navy);margin:0 0 32px}.answers{display:grid;gap:11px}.answer{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;text-align:left;background:var(--sky);border:1px solid var(--line);border-radius:7px;padding:15px 19px;color:var(--navy);transition:background .15s,border-color .15s}.answer:hover{border-color:var(--navy);background:var(--sky)}.answer.activeanswer{background:var(--coral);border-color:var(--navy)}.answer:disabled{cursor:default}.letter{flex:none;width:30px;height:30px;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;font-weight:650;font-size:12px;color:var(--navy)}.answer span:nth-child(2){flex:1}.answer span:nth-child(3){color:var(--navy)}.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}.secondary{border:0;background:transparent;color:var(--navy);padding:9px 0;font-weight:650}.secondary:hover{text-decoration:underline}.hint{font-size:12px;color:var(--navy)}
 .resultshead{margin:12px 0 29px;font-size:clamp(30px,4vw,46px);line-height:1.17;letter-spacing:-.053em;font-weight:680}.resultcard{border:1px solid var(--line);background:var(--sky);border-radius:8px;padding:clamp(24px,5vw,44px)}.resultname{font-size:clamp(40px,6vw,65px);line-height:1.06;letter-spacing:-.066em;margin:14px 0 17px;font-weight:710;color:var(--navy)}.resultdesc{font-size:18px;color:var(--navy);line-height:1.7}.rule{height:1px;background:var(--line);margin:27px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:30px}.columns h3{font-size:14px;margin:0 0 8px}.columns p{color:var(--navy);margin:0;font-size:14px}.resultactions{display:flex;gap:15px;flex-wrap:wrap;margin-top:25px;align-items:center}.note{font-size:12px;line-height:1.8;color:var(--navy);margin:20px 0}.research{background:var(--sky);border:1px solid var(--line);padding:26px;border-radius:7px;margin-top:19px}.research h3{margin:0 0 8px;font-size:16px}.research p{margin:0 0 12px;color:var(--navy);font-size:13px}.foot{border-top:1px solid var(--line);padding:20px 0;color:var(--navy);font-size:12px}.foot .shell{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap}dialog{border:1px solid var(--line);border-radius:9px;max-width:570px;width:calc(100% - 32px);padding:30px;background:var(--sky);color:var(--navy);box-shadow:0 18px 65px rgb(0 41 65 / 20%)}dialog::backdrop{background:rgb(0 41 65 / 48%)}dialog h2{margin:0 0 12px;letter-spacing:-.03em;font-size:26px}dialog p{font-size:14px;color:var(--navy)}
-@media(max-width:760px){.shell{width:min(100% - 36px,1100px)}.hero{min-height:calc(100svh - 145px);padding-top:75px;padding-bottom:75px}h1{font-size:clamp(42px,11.5vw,65px)}.lead,.underlead{font-size:17px}.section{padding:46px 0 72px}.columns{grid-template-columns:1fr}.topmeta{font-size:11px}.hint{max-width:145px;text-align:right}}
+@media(max-width:760px){.shell{width:min(100% - 36px,1100px)}.hero{min-height:calc(100svh - 145px);padding-top:75px;padding-bottom:75px}h1{font-size:clamp(42px,11.5vw,65px)}.lead,.underlead{font-size:17px}.section{padding:46px 0 72px}.columns{grid-template-columns:1fr}.hint{max-width:145px;text-align:right}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
-</style></head><body><header class="top"><div class="shell"><div class="brand"><span class="brandmark" aria-hidden="true"></span>Work Patterns</div><span class="topmeta">A workplace reflection quiz</span></div></header>
-<main><section id="home" class="shell hero active" aria-label="Introduction"><div><div class="overline">A TWO-MINUTE WORKPLACE QUIZ</div><h1>What kind of person are you <span>at work?</span></h1><p class="lead">When pressure builds, deadlines approach, or things don't go as planned, everyone reacts differently.</p><p class="underlead">What do your natural reactions say about you?</p><button class="primary" id="start">Discover my workplace style <span aria-hidden="true">↗</span></button><div class="meta">10 quick questions &nbsp;·&nbsp; Around 3 minutes &nbsp;·&nbsp; No account</div><p class="honest">A short self-reflection and research quiz about everyday work experiences. Your result is for interest, not a professional personality assessment. This preview does not send or store answers online.</p></div></section>
-<section class="section" id="quiz" aria-label="Quiz questions"><div class="shell qwrap"><div class="row qmeta"><span id="counter">Question 1 of 10</span><span>YOUR WORK PATTERNS</span></div><div class="bar" id="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="fill" id="fill"></div></div><div class="overline" style="margin-top:33px">Choose what feels closest to you</div><h2 class="question" id="question" tabindex="-1"></h2><p class="helper">Think about what you usually do, not what you think you should do.</p><div class="answers" id="answers"></div><div class="controls"><button id="back" class="secondary">← Previous question</button><span class="hint">Answers move forward automatically</span></div></div></section>
-<section class="section" id="result" aria-label="Your result"><div class="shell qwrap"><div class="overline">YOUR WORKPLACE STYLE</div><h2 class="resultshead">Your answers tell an interesting story.</h2><div class="resultcard"><div class="overline">Your reflection</div><h2 class="resultname" id="resultname"></h2><p class="resultdesc" id="resultdesc"></p><div class="rule"></div><div class="columns"><div><h3>What this approach can bring</h3><p id="strength"></p></div><div><h3>A question worth considering</h3><p id="reflection"></p></div></div><div class="rule"></div><p class="note" id="nuance"></p><div class="resultactions"><button class="primary" id="restart">Try again <span>↗</span></button><button class="secondary" id="copy">Copy my result</button></div></div><div class="research"><h3>Thanks for taking part.</h3><p>These questions also explore people's everyday experiences with work and opportunities. In this preview, your answers stay in this browser session. If you want to keep a copy, you can download your responses yourself.</p><button class="secondary" id="download">Download my answers ↓</button></div><p class="note">This is an informal reflection based on six scenario questions. It is not a validated personality test and must not be used for hiring or evaluating anyone's job performance.</p></div></section></main>
+</style>
+<link rel="stylesheet" href="navbar.css">
+<link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="quiz.css">
+<link rel="stylesheet" href="results.css"></head><body><header class="site-header">
+  <div class="site-header-inner">
+    <div class="wordmark">
+      <span class="pattern-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="wordmark-type">
+        <span class="wordmark-label">Work Patterns</span>
+        <span class="wordmark-visual" aria-hidden="true"><span>W<span class="gear-letter"></span>rk</span> <span><span class="tile-letter"></span>atterns</span></span>
+      </span>
+    </div>
+    <details class="quiz-details">
+      <summary>10 questions <span aria-hidden="true">·</span> 3 min <span class="chevron" aria-hidden="true"></span></summary>
+      <p>Pick the answer closest to how you usually respond at work. You’ll get a short reflection at the end. No account needed.</p>
+    </details>
+  </div>
+</header>
+<main><section id="home" class="section hero active" aria-label="Introduction">
+  <div class="hero-copy">
+    <h1>Work takes<br>different shapes.</h1>
+    <p class="hero-lead">Ten quick questions about how you respond at work.</p>
+    <button class="primary" id="start">Start the quiz <span aria-hidden="true">↗</span></button>
+  </div>
+  <svg class="hero-art" viewBox="0 0 1672 856" aria-hidden="true">
+    <defs>
+      <mask id="hero-gear-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="856">
+        <rect width="1900" height="856" fill="white"/>
+        <circle cx="1525" cy="391" r="202" fill="black"/>
+      </mask>
+      <marker id="path-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 10 5 0 10Z" fill="var(--navy)"/>
+      </marker>
+    </defs>
+    <g class="hero-paths" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-dasharray="11 11" marker-end="url(#path-arrow)">
+      <path d="M254 855C386 663 474 745 563 665S722 525 856 512"/>
+      <path d="M1117 270C1156 121 1271 36 1395 23"/>
+      <path d="M1590 822C1439 860 1292 760 1207 648"/>
+    </g>
+    <path class="hero-gear" fill="var(--navy)" mask="url(#hero-gear-cutout)" d="M1230 242H1256L1281 205 1247 156 1306 109 1356 147 1399 124 1389 62 1456 40 1486 94 1539 91 1562 32 1630 44 1627 105 1689 130 1738 94 1794 143 1761 198 1785 246 1850 247 1868 321 1810 349 1810 409 1873 436 1856 510 1790 515 1765 565 1804 622 1744 674 1694 640 1656 664 1647 727 1595 745 1566 684 1533 691 1518 750 1447 740 1440 675 1384 651 1343 705 1285 666 1313 610 1266 571 1201 597V524H1270V458H1335L1327 389 1318 357H1282V301H1230Z"/>
+    <g class="hero-tiles">
+      <rect x="324" y="798" width="146" height="85"/>
+      <rect class="accent" x="470" y="731" width="127" height="95"/>
+      <rect x="597" y="663" width="133" height="86"/>
+      <rect class="accent" x="730" y="608" width="100" height="80"/>
+      <rect x="830" y="608" width="44" height="80"/>
+      <rect x="874" y="546" width="79" height="62"/>
+      <rect class="accent" x="966" y="546" width="58" height="52"/>
+      <rect x="953" y="505" width="30" height="31"/>
+      <rect x="1028" y="481" width="35" height="36"/>
+      <rect x="1049" y="577" width="48" height="46"/>
+      <rect x="1052" y="404" width="22" height="22"/>
+      <rect x="1103" y="433" width="44" height="43"/>
+      <rect x="1115" y="516" width="57" height="54"/>
+      <rect x="1126" y="333" width="30" height="30"/>
+      <rect x="1088" y="305" width="18" height="18"/>
+      <rect x="1166" y="376" width="45" height="45"/>
+      <rect class="accent" x="1191" y="453" width="59" height="56"/>
+      <rect x="1211" y="313" width="58" height="55"/>
+      <rect x="1253" y="380" width="66" height="62"/>
+      <rect class="accent" x="1167" y="242" width="50" height="48"/>
+    </g>
+  </svg>
+</section>
+<section class="section" id="quiz" aria-label="Quiz questions">
+  <div class="quiz-shell">
+    <div class="quiz-progress" id="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"></div>
+    <div class="quiz-heading">
+      <p class="quiz-counter" id="counter">Question 1 of 10</p>
+      <h2 class="question" id="question" tabindex="-1"></h2>
+      <span class="quiz-steps" aria-hidden="true"></span>
+    </div>
+    <div class="answers" id="answers"></div>
+    <div class="controls"><button id="back" class="secondary">← Previous question</button><span class="hint">Answers move forward automatically</span></div>
+  </div>
+</section>
+<section class="section" id="result" aria-label="Your result">
+  <div class="result-poster">
+    <div class="poster-heading">
+      <div>
+        <p class="poster-label">Your workplace style</p>
+        <h2 id="resultname" tabindex="-1"></h2>
+        <p id="resultdesc"></p>
+      </div>
+      <div class="poster-art" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="poster-insights">
+      <div><h3>What you bring</h3><p id="strength"></p></div>
+      <div><h3>Something to reflect on</h3><p id="reflection"></p></div>
+    </div>
+    <div class="poster-footer">
+      <div class="poster-actions">
+        <button id="copy">Copy result</button>
+        <button id="restart">Try again</button>
+      </div>
+      <p role="status" id="copy-status" class="poster-status"></p>
+      <p class="poster-note">An informal reflection, not a personality assessment.</p>
+    </div>
+  </div>
+  <div class="shell poster-details">
+    <details>
+      <summary>More about your result</summary>
+      <p id="nuance"></p>
+      <p>Your answers stay in this browser session. These results must not be used for hiring or evaluating job performance.</p>
+      <button class="secondary" id="download">Download my answers ↓</button>
+    </details>
+  </div>
+</section></main>
 <footer class="foot"><div class="shell"><span>Work Patterns · Research preview · v0.11 DRAFT</span><button class="secondary" id="privacy">How your information is handled</button></div></footer>
 <dialog id="privacydialog"><h2>Privacy in this preview</h2><p>This page works locally in your browser. Answers are held in temporary page memory while you take the quiz. They are not sent to a server, tracked, or saved in your browser's local storage. Closing or reloading the page clears them.</p><p>If you choose “Download my answers”, a file is saved to your own device. You can delete it at any time. The quiz is an informal reflection rather than a psychological test.</p><p><strong>Before any public launch:</strong> the research organiser, privacy notice, retention arrangements, lawful basis, and a secure submission service must be confirmed and displayed. This preview is not accepting online submissions.</p><form method="dialog"><button class="primary">Close</button></form></dialog>
 <script>
@@ -23,11 +130,13 @@ const ordered=['doer','thinker','supporter','explorer'];
 let pos=0,selected=Array(questions.length).fill(null),busy=false,winning=null;
 const el=id=>document.getElementById(id);
 function show(id){for(const key of ['home','quiz','result']){const node=el(key);node.classList.toggle('active',key===id)}window.scrollTo({top:0,behavior:'instant'})}
-function display(){busy=false;const q=questions[pos];el('counter').textContent=`Question ${pos+1} of ${questions.length}`;el('progress').setAttribute('aria-valuenow',String(pos));el('fill').style.width=`${pos/questions.length*100}%`;el('question').textContent=q.q;el('answers').replaceChildren();q.a.forEach((value,i)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.setAttribute('aria-label',`Option ${i+1}: ${value}`);const letter=document.createElement('span');letter.className='letter';letter.textContent='ABCDEF'[i];const txt=document.createElement('span');txt.textContent=value;const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');b.append(letter,txt,arrow);if(selected[pos]===i)b.classList.add('activeanswer');b.addEventListener('click',()=>choose(i));el('answers').append(b)});el('back').style.visibility=pos===0?'hidden':'visible';el('question').focus({preventScroll:true})}
+const progressTiles=questions.map(()=>document.createElement('span'));
+el('progress').append(...progressTiles);
+function display(){busy=false;const q=questions[pos];el('counter').textContent=`Question ${pos+1} of ${questions.length}`;el('progress').setAttribute('aria-valuenow',String(pos+1));progressTiles.forEach((tile,i)=>{tile.classList.toggle('completed',i<pos);tile.classList.toggle('current',i===pos)});el('question').textContent=q.q;el('answers').replaceChildren();q.a.forEach((value,i)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.setAttribute('aria-label',`Option ${i+1}: ${value}`);const letter=document.createElement('span');letter.className='letter';letter.textContent='ABCDEF'[i];const txt=document.createElement('span');txt.textContent=value;const arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(letter,txt,arrow);if(selected[pos]===i)b.classList.add('activeanswer');b.addEventListener('click',()=>choose(i));el('answers').append(b)});el('back').style.visibility=pos===0?'hidden':'visible';el('question').focus({preventScroll:true})}
 function choose(i){if(busy)return;busy=true;selected[pos]=i;[...el('answers').children].forEach((n,j)=>{n.disabled=true;if(j===i)n.classList.add('activeanswer')});setTimeout(()=>{if(pos<questions.length-1){pos++;display()}else finish()},140)}
-function finish(){const counts={doer:0,thinker:0,supporter:0,explorer:0};questions.forEach((q,i)=>{if(q.kind==='style'&&selected[i]!==null)counts[q.tags[selected[i]]]++});const ranks=ordered.slice().sort((a,b)=>counts[b]-counts[a]||ordered.indexOf(a)-ordered.indexOf(b));winning=ranks[0];let p=styles[winning];el('resultname').textContent=p.name;el('resultdesc').textContent=p.description;el('strength').textContent=p.strength;el('reflection').textContent=p.reflect;el('nuance').textContent=`This is a reflection on your choices, not a fixed label. Your second-closest style was ${styles[ranks[1]].name}. You may work differently in different situations.`;show('result')}
-el('start').onclick=()=>{pos=0;selected.fill(null);display();show('quiz')};el('restart').onclick=()=>{pos=0;selected.fill(null);display();show('quiz')};el('back').onclick=()=>{if(pos>0){pos--;display()}};
+function finish(){const counts={doer:0,thinker:0,supporter:0,explorer:0};questions.forEach((q,i)=>{if(q.kind==='style'&&selected[i]!==null)counts[q.tags[selected[i]]]++});const ranks=ordered.slice().sort((a,b)=>counts[b]-counts[a]||ordered.indexOf(a)-ordered.indexOf(b));winning=ranks[0];let p=styles[winning];el('resultname').textContent=p.name;el('resultdesc').textContent=winning==='doer'?'You take action and help a group find a practical next step.':p.short;el('strength').textContent=winning==='doer'?'You help a group find a starting point and keep moving.':p.strength;el('reflection').textContent=p.reflect;el('nuance').textContent=`This is a reflection on your choices, not a fixed label. Your second-closest style was ${styles[ranks[1]].name}. You may work differently in different situations.`;el('copy').textContent='Copy result';el('copy-status').textContent='';show('result');el('resultname').focus({preventScroll:true})}
+el('start').onclick=()=>{pos=0;selected.fill(null);show('quiz');display()};el('restart').onclick=()=>{pos=0;selected.fill(null);show('quiz');display()};el('back').onclick=()=>{if(pos>0){pos--;display()}};
 el('privacy').onclick=()=>el('privacydialog').showModal();
-el('copy').onclick=async()=>{const msg=`My Work Patterns reflection: ${styles[winning].name}. ${styles[winning].short} (Informal reflection, not a validated assessment.)`;try{await navigator.clipboard.writeText(msg);el('copy').textContent='Copied';}catch(e){window.prompt('Copy your result:',msg)}};
+el('copy').onclick=async()=>{const msg=`My Work Patterns reflection: ${styles[winning].name}. ${styles[winning].short} (Informal reflection, not a validated assessment.)`;try{await navigator.clipboard.writeText(msg);el('copy').textContent='Copied';el('copy-status').textContent='Result copied to clipboard.';}catch(e){window.prompt('Copy your result:',msg)}};
 el('download').onclick=()=>{const record={quiz:'Work Patterns research preview',version:'v0.11 DRAFT',result:styles[winning].name,note:'Answers are self-reported and this result is not a validated psychological assessment.',responses:questions.map((q,i)=>({id:q.id,question:q.q,answer:selected[i]===null?null:q.a[selected[i]]}))};const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-work-patterns-answers.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 </script></body></html>
