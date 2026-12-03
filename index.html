@@ -1,31 +1,28 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#B6DFED"><meta name="description" content="Explore how you respond at work in ten quick questions."><title>Work Patterns | What kind of person are you at work?</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#FAF7EF"><meta name="description" content="Explore how you respond at work in ten quick questions."><title>Work Patterns | What kind of person are you at work?</title>
 <style>
-:root{--sky:#B6DFED;--navy:#002941;--coral:#FD7B60;--line:color-mix(in srgb,var(--navy) 32%,var(--sky))}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sky);color:var(--navy);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
-button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:4px}a{color:var(--navy)}
+:root{--ivory:#FAF7EF;--plum:#201252;--lime:#C8F36A;--line:color-mix(in srgb,var(--plum) 32%,var(--ivory))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--plum);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--plum);outline-offset:4px}a{color:var(--plum)}
 .shell{width:min(100% - 48px,1100px);margin:auto}
-.hero{min-height:calc(100svh - 146px);max-width:1100px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:85px;padding-bottom:110px}.hero>div:first-child{max-width:780px}.overline{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--navy)}h1{font-size:clamp(45px,6.7vw,83px);line-height:1.055;letter-spacing:-.07em;margin:25px 0 29px;font-weight:740;max-width:800px}h1 span{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:.095em;text-underline-offset:.12em}.lead{color:var(--navy);max-width:610px;font-size:19px;line-height:1.72;margin:0 0 6px}.underlead{font-size:19px;color:var(--navy);margin:0 0 37px}.primary{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;border:1px solid var(--navy);border-radius:6px;background:var(--navy);color:var(--sky);padding:15px 22px;font-weight:650;min-height:56px;transition:background .15s}.primary:hover{background:var(--coral);color:var(--navy)}.meta{font-size:13px;color:var(--navy);margin-top:22px}.honest{font-size:12px;line-height:1.72;color:var(--navy);max-width:605px;margin-top:35px}.illustration{display:none}
-.section{display:none;min-height:calc(100svh - 146px);background:var(--sky);padding:78px 0 90px}.section.active{display:block}#home.active{display:flex}.qwrap{max-width:720px;margin:auto}.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.qmeta{font-size:12px;font-weight:650;color:var(--navy)}.bar{margin-top:16px;height:3px;background:var(--line);overflow:hidden}.fill{height:100%;background:var(--navy);width:0;transition:width .2s ease}h2.question{font-size:clamp(30px,4.1vw,48px);line-height:1.19;letter-spacing:-.052em;font-weight:690;margin:40px 0 13px}.helper{font-size:14px;color:var(--navy);margin:0 0 32px}.answers{display:grid;gap:11px}.answer{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;text-align:left;background:var(--sky);border:1px solid var(--line);border-radius:7px;padding:15px 19px;color:var(--navy);transition:background .15s,border-color .15s}.answer:hover{border-color:var(--navy);background:var(--sky)}.answer.activeanswer{background:var(--coral);border-color:var(--navy)}.answer:disabled{cursor:default}.letter{flex:none;width:30px;height:30px;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;font-weight:650;font-size:12px;color:var(--navy)}.answer span:nth-child(2){flex:1}.answer span:nth-child(3){color:var(--navy)}.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}.secondary{border:0;background:transparent;color:var(--navy);padding:9px 0;font-weight:650}.secondary:hover{text-decoration:underline}.hint{font-size:12px;color:var(--navy)}
-.resultshead{margin:12px 0 29px;font-size:clamp(30px,4vw,46px);line-height:1.17;letter-spacing:-.053em;font-weight:680}.resultcard{border:1px solid var(--line);background:var(--sky);border-radius:8px;padding:clamp(24px,5vw,44px)}.resultname{font-size:clamp(40px,6vw,65px);line-height:1.06;letter-spacing:-.066em;margin:14px 0 17px;font-weight:710;color:var(--navy)}.resultdesc{font-size:18px;color:var(--navy);line-height:1.7}.rule{height:1px;background:var(--line);margin:27px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:30px}.columns h3{font-size:14px;margin:0 0 8px}.columns p{color:var(--navy);margin:0;font-size:14px}.resultactions{display:flex;gap:15px;flex-wrap:wrap;margin-top:25px;align-items:center}.note{font-size:12px;line-height:1.8;color:var(--navy);margin:20px 0}.research{background:var(--sky);border:1px solid var(--line);padding:26px;border-radius:7px;margin-top:19px}.research h3{margin:0 0 8px;font-size:16px}.research p{margin:0 0 12px;color:var(--navy);font-size:13px}dialog{border:1px solid var(--line);border-radius:9px;max-width:570px;width:calc(100% - 32px);padding:30px;background:var(--sky);color:var(--navy);box-shadow:0 18px 65px rgb(0 41 65 / 20%)}dialog::backdrop{background:rgb(0 41 65 / 48%)}dialog h2{margin:0 0 12px;letter-spacing:-.03em;font-size:26px}dialog p{font-size:14px;color:var(--navy)}
+.hero{min-height:calc(100svh - 146px);max-width:1100px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:85px;padding-bottom:110px}.hero>div:first-child{max-width:780px}.overline{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--plum)}h1{font-size:clamp(45px,6.7vw,83px);line-height:1.055;letter-spacing:-.07em;margin:25px 0 29px;font-weight:740;max-width:800px}h1 span{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.095em;text-underline-offset:.12em}.lead{color:var(--plum);max-width:610px;font-size:19px;line-height:1.72;margin:0 0 6px}.underlead{font-size:19px;color:var(--plum);margin:0 0 37px}.primary{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;border:1px solid var(--plum);border-radius:6px;background:var(--plum);color:var(--ivory);padding:15px 22px;font-weight:650;min-height:56px;transition:background .15s}.primary:hover{background:var(--lime);color:var(--plum)}.meta{font-size:13px;color:var(--plum);margin-top:22px}.honest{font-size:12px;line-height:1.72;color:var(--plum);max-width:605px;margin-top:35px}.illustration{display:none}
+.section{display:none;min-height:calc(100svh - 146px);background:var(--ivory);padding:78px 0 90px}.section.active{display:block}#home.active{display:flex}.qwrap{max-width:720px;margin:auto}.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.qmeta{font-size:12px;font-weight:650;color:var(--plum)}.bar{margin-top:16px;height:3px;background:var(--line);overflow:hidden}.fill{height:100%;background:var(--plum);width:0;transition:width .2s ease}h2.question{font-size:clamp(30px,4.1vw,48px);line-height:1.19;letter-spacing:-.052em;font-weight:690;margin:40px 0 13px}.helper{font-size:14px;color:var(--plum);margin:0 0 32px}.answers{display:grid;gap:11px}.answer{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;text-align:left;background:var(--ivory);border:1px solid var(--line);border-radius:7px;padding:15px 19px;color:var(--plum);transition:background .15s,border-color .15s}.answer:hover{border-color:var(--plum);background:var(--ivory)}.answer.activeanswer{background:var(--lime);border-color:var(--plum)}.answer:disabled{cursor:default}.letter{flex:none;width:30px;height:30px;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;font-weight:650;font-size:12px;color:var(--plum)}.answer span:nth-child(2){flex:1}.answer span:nth-child(3){color:var(--plum)}.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}.secondary{border:0;background:transparent;color:var(--plum);padding:9px 0;font-weight:650}.secondary:hover{text-decoration:underline}.hint{font-size:12px;color:var(--plum)}
+.resultshead{margin:12px 0 29px;font-size:clamp(30px,4vw,46px);line-height:1.17;letter-spacing:-.053em;font-weight:680}.resultcard{border:1px solid var(--line);background:var(--ivory);border-radius:8px;padding:clamp(24px,5vw,44px)}.resultname{font-size:clamp(40px,6vw,65px);line-height:1.06;letter-spacing:-.066em;margin:14px 0 17px;font-weight:710;color:var(--plum)}.resultdesc{font-size:18px;color:var(--plum);line-height:1.7}.rule{height:1px;background:var(--line);margin:27px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:30px}.columns h3{font-size:14px;margin:0 0 8px}.columns p{color:var(--plum);margin:0;font-size:14px}.resultactions{display:flex;gap:15px;flex-wrap:wrap;margin-top:25px;align-items:center}.note{font-size:12px;line-height:1.8;color:var(--plum);margin:20px 0}.research{background:var(--ivory);border:1px solid var(--line);padding:26px;border-radius:7px;margin-top:19px}.research h3{margin:0 0 8px;font-size:16px}.research p{margin:0 0 12px;color:var(--plum);font-size:13px}dialog{border:1px solid var(--line);border-radius:9px;max-width:570px;width:calc(100% - 32px);padding:30px;background:var(--ivory);color:var(--plum);box-shadow:0 18px 65px rgb(0 41 65 / 20%)}dialog::backdrop{background:rgb(0 41 65 / 48%)}dialog h2{margin:0 0 12px;letter-spacing:-.03em;font-size:26px}dialog p{font-size:14px;color:var(--plum)}
 @media(max-width:760px){.shell{width:min(100% - 36px,1100px)}.hero{min-height:calc(100svh - 145px);padding-top:75px;padding-bottom:75px}h1{font-size:clamp(42px,11.5vw,65px)}.lead,.underlead{font-size:17px}.section{padding:46px 0 72px}.columns{grid-template-columns:1fr}.hint{max-width:145px;text-align:right}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<link rel="stylesheet" href="navbar.css">
-<link rel="stylesheet" href="hero.css">
-<link rel="stylesheet" href="scenario.css">
-<link rel="stylesheet" href="result-preview.css">
-<link rel="stylesheet" href="quiz.css">
-<link rel="stylesheet" href="results.css">
-<link rel="stylesheet" href="footer.css"></head><body><header id="page-top" class="site-header">
+<link rel="stylesheet" href="navbar.css?v=snapshotcv-tiles">
+<link rel="stylesheet" href="hero.css?v=snapshotcv-tiles">
+<link rel="stylesheet" href="scenario.css?v=snapshotcv-tiles">
+<link rel="stylesheet" href="result-preview.css?v=snapshotcv-tiles">
+<link rel="stylesheet" href="quiz.css?v=snapshotcv-tiles">
+<link rel="stylesheet" href="results.css?v=snapshotcv-tiles">
+<link rel="stylesheet" href="footer.css?v=snapshotcv-tiles"></head><body><header id="page-top" class="site-header">
   <div class="site-header-inner">
-    <div class="wordmark">
-      <span class="pattern-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="wordmark-type">
-        <span class="wordmark-label">Work Patterns</span>
-        <span class="wordmark-visual" aria-hidden="true"><span>W<span class="gear-letter"></span>rk</span> <span><span class="tile-letter"></span>atterns</span></span>
-      </span>
-    </div>
+    <a class="wordmark" href="./">
+      <span class="pattern-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Work Patterns</span>
+    </a>
     <details id="study-details" class="quiz-details">
       <summary>10 questions <span aria-hidden="true">·</span> 3 min <span class="chevron" aria-hidden="true"></span></summary>
       <p>Pick the answer closest to how you usually respond at work. You’ll get a short reflection at the end. No account needed.</p>
@@ -38,45 +35,9 @@ button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible
     <p class="hero-lead">Ten quick questions about how you respond at work.</p>
     <button class="primary" id="start">Start the quiz <span aria-hidden="true">↗</span></button>
   </div>
-  <svg class="hero-art" viewBox="0 0 1672 856" aria-hidden="true">
-    <defs>
-      <mask id="hero-gear-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="856">
-        <rect width="1900" height="856" fill="white"/>
-        <circle cx="1525" cy="391" r="202" fill="black"/>
-      </mask>
-      <marker id="path-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-        <path d="M0 0 10 5 0 10Z" fill="var(--navy)"/>
-      </marker>
-    </defs>
-    <g class="hero-paths" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-dasharray="11 11" marker-end="url(#path-arrow)">
-      <path d="M254 855C386 663 474 745 563 665S722 525 856 512"/>
-      <path d="M1117 270C1156 121 1271 36 1395 23"/>
-      <path d="M1590 822C1439 860 1292 760 1207 648"/>
-    </g>
-    <path class="hero-gear" fill="var(--navy)" mask="url(#hero-gear-cutout)" d="M1230 242H1256L1281 205 1247 156 1306 109 1356 147 1399 124 1389 62 1456 40 1486 94 1539 91 1562 32 1630 44 1627 105 1689 130 1738 94 1794 143 1761 198 1785 246 1850 247 1868 321 1810 349 1810 409 1873 436 1856 510 1790 515 1765 565 1804 622 1744 674 1694 640 1656 664 1647 727 1595 745 1566 684 1533 691 1518 750 1447 740 1440 675 1384 651 1343 705 1285 666 1313 610 1266 571 1201 597V524H1270V458H1335L1327 389 1318 357H1282V301H1230Z"/>
-    <g class="hero-tiles">
-      <rect x="324" y="798" width="146" height="85"/>
-      <rect class="accent" x="470" y="731" width="127" height="95"/>
-      <rect x="597" y="663" width="133" height="86"/>
-      <rect class="accent" x="730" y="608" width="100" height="80"/>
-      <rect x="830" y="608" width="44" height="80"/>
-      <rect x="874" y="546" width="79" height="62"/>
-      <rect class="accent" x="966" y="546" width="58" height="52"/>
-      <rect x="953" y="505" width="30" height="31"/>
-      <rect x="1028" y="481" width="35" height="36"/>
-      <rect x="1049" y="577" width="48" height="46"/>
-      <rect x="1052" y="404" width="22" height="22"/>
-      <rect x="1103" y="433" width="44" height="43"/>
-      <rect x="1115" y="516" width="57" height="54"/>
-      <rect x="1126" y="333" width="30" height="30"/>
-      <rect x="1088" y="305" width="18" height="18"/>
-      <rect x="1166" y="376" width="45" height="45"/>
-      <rect class="accent" x="1191" y="453" width="59" height="56"/>
-      <rect x="1211" y="313" width="58" height="55"/>
-      <rect x="1253" y="380" width="66" height="62"/>
-      <rect class="accent" x="1167" y="242" width="50" height="48"/>
-    </g>
-  </svg>
+  <div class="hero-art" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
 </section>
 <section id="work-scenario" class="work-scenario" aria-labelledby="work-scenario-title">
   <div class="work-scenario-copy">

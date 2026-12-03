@@ -1,87 +1,70 @@
-#home.hero {
-  --hero-space: calc(100svh - var(--header-height));
-  --hero-unit: min(1vw, max(.52vw, calc(var(--hero-space) / 51.2)));
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+#home.hero.active {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 78px);
+  width: min(100% - 7.2vw, 2000px);
+  min-height: 0;
   max-width: none;
-  min-height: calc(51.2 * var(--hero-unit));
-  justify-content: start;
-  padding: calc(7.68 * var(--hero-unit)) 5.55vw 0;
-  font-family: "Instrument Sans", system-ui, sans-serif;
-}
-
-#home .hero-copy {
-  position: relative;
-  z-index: 1;
-  max-width: none;
+  margin-inline: auto;
+  padding: clamp(24px, 2.2vw, 52px) 0 clamp(24px, 2vw, 50px);
 }
 
 #home h1 {
   max-width: none;
   margin: 0;
-  font-size: calc(7.35 * var(--hero-unit));
-  font-weight: 500;
-  line-height: .98;
-  letter-spacing: -.025em;
+  font-size: clamp(38px, 4.4vw, 96px);
+  font-weight: 800;
+  line-height: .99;
+  letter-spacing: -.048em;
 }
 
 .hero-lead {
-  margin: calc(1.30 * var(--hero-unit)) 0 calc(3.13 * var(--hero-unit)) .25vw;
-  font-size: calc(2.35 * var(--hero-unit));
-  line-height: 1.35;
-  letter-spacing: -.025em;
+  margin: .75em 0 1.1em;
+  font-size: clamp(16px, 1.6vw, 32px);
+  line-height: 1.4;
 }
 
 #home .primary {
-  margin-left: .35vw;
-  padding: calc(.55 * var(--hero-unit)) calc(2.2 * var(--hero-unit));
-  min-width: calc(22.8 * var(--hero-unit));
-  line-height: 1.2;
-  min-height: calc(5.05 * var(--hero-unit));
-  gap: calc(.65 * var(--hero-unit));
-  border-radius: 0;
-  font-size: calc(2.55 * var(--hero-unit));
-  font-weight: 500;
-  letter-spacing: -.035em;
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 44px;
+  padding: .54em 1.3em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--plum);
+  background: var(--lime);
+  font-size: clamp(17px, 1.75vw, 34px);
+  font-weight: 750;
+  line-height: 1.25;
 }
 
-#home .primary span { color: var(--coral); }
-#home .primary:hover span { color: var(--navy); }
+#home .primary:hover { border-color: var(--plum); }
+#home .primary span { font-size: 1.16em; }
 
 .hero-art {
-  position: absolute;
-  inset: 0 0 auto auto;
-  width: calc(100 * var(--hero-unit));
-  height: auto;
-  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(7px, .95vw, 20px);
 }
 
-.hero-gear { transform-origin: 1525px 391px; }
-.hero-tiles { fill: var(--navy); }
-.hero-tiles .accent { fill: var(--coral); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-gear { animation: hero-gear-rock 8s ease-in-out infinite; }
-  .hero-tiles rect { animation: hero-tile-shift 6s ease-in-out infinite; }
-  .hero-tiles rect:nth-child(3n + 2) { animation-delay: 200ms; }
-  .hero-tiles rect:nth-child(3n) { animation-delay: 400ms; }
-
-  @keyframes hero-gear-rock {
-    0%, 100% { transform: rotate(0); }
-    45%, 60% { transform: rotate(6deg); }
-  }
-
-  @keyframes hero-tile-shift {
-    0%, 44%, 70%, 100% { transform: translateY(0); }
-    56% { transform: translateY(-8px); }
-  }
+.hero-art span {
+  aspect-ratio: 2.64;
+  border-radius: clamp(9px, 1.2vw, 23px);
+  background: radial-gradient(ellipse 45% 120% at right bottom, var(--ivory) 99%, var(--plum) 100%);
+}
+.hero-art span:nth-child(2) {
+  background: radial-gradient(ellipse 40% 65% at center bottom, var(--lime) 99%, #ebf3d4 100%);
+}
+.hero-art span:nth-child(3) {
+  background: linear-gradient(to bottom right, #ebf3d4 49.8%, var(--lime) 50.2%);
+}
+.hero-art span:nth-child(4) {
+  background: radial-gradient(ellipse 34% 72% at right bottom, var(--ivory) 99%, var(--plum) 100%);
 }
 
-@media (max-width: 760px) {
-  #home.hero { min-height: 0; padding: 48px 20px 0; }
-  #home h1 { font-size: clamp(40px, 10.5vw, 76px); }
-  .hero-lead { margin: 16px 0 24px; font-size: 18px; }
-  #home .primary { min-width: 0; min-height: 48px; margin: 0; padding-inline: 16px; gap: 8px; font-size: 18px; }
-  .hero-art { position: relative; width: calc(100% + 40px); margin-inline-start: -20px; }
+@media (max-width: 700px) {
+  #home.hero.active { grid-template-columns: 1fr; width: calc(100% - 28px); }
+  #home h1 { font-size: clamp(38px, 8.7vw, 62px); }
 }

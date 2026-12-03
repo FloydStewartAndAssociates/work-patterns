@@ -1,10 +1,9 @@
 .result-preview {
-  --preview-coral: #FD6E6E;
-  --preview-rule: clamp(2px, .23cqw, 4px) solid var(--navy);
+  --preview-rule: clamp(2px, .23cqw, 4px) solid var(--plum);
   container-type: inline-size;
   padding: clamp(20px, 2.1vw, 42px) 3.1vw clamp(22px, 2.4vw, 48px);
-  color: var(--navy);
-  background: var(--sky);
+  color: var(--plum);
+  background: var(--ivory);
   font: 700 1rem/1.1 "Instrument Sans", system-ui, sans-serif;
 }
 
@@ -50,19 +49,19 @@
 
 .result-preview-mosaic span {
   aspect-ratio: 1.4;
-  background: linear-gradient(to bottom right, var(--navy) 49.8%, var(--preview-coral) 50.2%);
+  background: linear-gradient(to bottom right, var(--plum) 49.8%, var(--lime) 50.2%);
 }
 
 .result-preview-mosaic span:first-child {
-  background: radial-gradient(ellipse 86% 100% at left bottom, var(--preview-coral) 99%, var(--navy) 100%);
+  background: radial-gradient(ellipse 86% 100% at left bottom, var(--lime) 99%, var(--plum) 100%);
 }
 
 .result-preview-mosaic span:nth-child(3) {
-  background: radial-gradient(ellipse 86% 100% at right bottom, var(--preview-coral) 99%, var(--navy) 100%);
+  background: radial-gradient(ellipse 86% 100% at right bottom, var(--lime) 99%, var(--plum) 100%);
 }
 
 .result-preview-mosaic span:nth-child(5) {
-  background: radial-gradient(ellipse 86% 100% at left bottom, var(--navy) 99%, var(--preview-coral) 100%);
+  background: radial-gradient(ellipse 86% 100% at left bottom, var(--plum) 99%, var(--lime) 100%);
 }
 
 .result-preview-action {
@@ -82,15 +81,15 @@
   min-height: 44px;
   padding: .55em .9em;
   border: 0;
-  background: var(--navy);
-  color: var(--sky);
+  background: var(--plum);
+  color: var(--ivory);
   font: inherit;
   font-size: clamp(17px, 1.9cqw, 42px);
 }
 
-.result-preview-action button span { color: var(--preview-coral); font-size: 1.35em; line-height: .8; }
+.result-preview-action button span { color: var(--lime); font-size: 1.35em; line-height: .8; }
 .result-preview-action button:hover { text-decoration: underline; }
-.result-preview-action button:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.result-preview-action button:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
 
 @media (max-width: 700px) {
   .result-preview { padding-inline: 5.55vw; }

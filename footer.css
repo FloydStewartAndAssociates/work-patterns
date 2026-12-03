@@ -1,13 +1,12 @@
 .work-footer {
   --footer-step: clamp(7px, .85vw, 17px);
   --footer-outline: 2px;
-  --footer-coral: #FD6E6E;
   position: relative;
   isolation: isolate;
   margin: 0 2vw clamp(12px, 1.6vw, 28px);
   padding: calc(3 * var(--footer-step) + clamp(12px, 1vw, 24px)) 3.25vw clamp(16px, 1.6vw, 30px);
-  background: var(--sky);
-  color: var(--navy);
+  background: var(--ivory);
+  color: var(--plum);
   font: 500 1rem/1.25 "Instrument Sans", system-ui, sans-serif;
 }
 
@@ -21,7 +20,7 @@
 
 .work-footer::before {
   inset: 0;
-  background: var(--navy);
+  background: var(--plum);
   clip-path: polygon(0 calc(3 * var(--footer-step)), 12% calc(3 * var(--footer-step)),
     12% calc(2 * var(--footer-step)), 17.5% calc(2 * var(--footer-step)),
     17.5% var(--footer-step), 23% var(--footer-step), 23% 0, 28.5% 0, 28.5% calc(2 * var(--footer-step)),
@@ -30,7 +29,7 @@
 
 .work-footer::after {
   inset: var(--footer-outline);
-  background: var(--sky);
+  background: var(--ivory);
   clip-path: polygon(0 calc(3 * var(--footer-step)), calc(12% + 2px) calc(3 * var(--footer-step)),
     calc(12% + 2px) calc(2 * var(--footer-step)), calc(17.5% + 2px) calc(2 * var(--footer-step)),
     calc(17.5% + 2px) var(--footer-step), calc(23% + 2px) var(--footer-step),
@@ -67,7 +66,7 @@
   height: .95em;
 }
 
-.work-footer-mark i { width: .3em; height: 40%; background: var(--footer-coral); }
+.work-footer-mark i { width: .3em; height: 40%; background: var(--lime); }
 .work-footer-mark i:nth-child(2) { height: 69%; }
 .work-footer-mark i:nth-child(3) { height: 100%; }
 
@@ -92,7 +91,7 @@
 }
 
 .work-footer nav :is(a, button):hover { text-decoration: underline; }
-.work-footer nav :is(a, button):focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.work-footer nav :is(a, button):focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
 
 .work-footer nav .work-footer-top {
   gap: .5em;
@@ -105,7 +104,7 @@
   place-items: center;
   width: 1.65em;
   aspect-ratio: 1;
-  background: var(--footer-coral);
+  background: var(--lime);
   font-size: 1.1em;
 }
 
