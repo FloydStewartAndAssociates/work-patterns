@@ -103,3 +103,11 @@
   }
   #quiz .letter { width: 32px; border-radius: 5px; }
 }
+
+.quiz-instruction,
+.quiz-helper {
+  margin: 0;
+  font-size: clamp(15px, 1.4vw, 24px);
+}
+
+.quiz-instruction { font-weight: 700; }

@@ -107,7 +107,7 @@
 #copy { min-width: calc(21.15 * var(--poster-unit)); background: var(--lime); border-color: var(--lime); }
 #restart { min-width: calc(18.3 * var(--poster-unit)); }
 .poster-actions button:hover { border-color: var(--plum); box-shadow: inset 0 0 0 1px var(--plum); }
-.poster-note { margin: 0; font-size: calc(1.8 * var(--poster-unit)); letter-spacing: -.015em; }
+.poster-note { margin: 0; max-width: 55ch; font-size: clamp(14px, 1.2vw, 20px); letter-spacing: -.015em; }
 .poster-status {
   position: absolute;
   width: 1px;
@@ -116,7 +116,6 @@
   clip-path: inset(50%);
 }
 .poster-details { padding: 0 0 32px; }
-.poster-details summary { cursor: pointer; width: fit-content; }
 .poster-details p { max-width: 65ch; }
 
 @media (max-width: 760px) {
@@ -134,5 +133,12 @@
   .poster-actions { flex-wrap: wrap; gap: 10px; }
   .poster-actions button { font-size: 18px; padding-inline: 18px; border-width: 2px; }
   #copy, #restart { min-width: 0; }
-  .poster-note { font-size: 14px; }
 }
+
+.poster-lead,
+.poster-kicker {
+  margin: .45em 0 0;
+  font-size: clamp(15px, 1.4vw, 24px);
+}
+
+.poster-kicker { font-weight: 700; }
