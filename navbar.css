@@ -6,10 +6,11 @@
 }
 
 .site-header {
+  font-family: "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
   position: relative;
   z-index: 2;
   border-bottom: 1px solid var(--line);
-  background: var(--ivory);
+  background: #faf7ff;
 }
 
 .site-header-inner {
@@ -26,26 +27,14 @@
   display: flex;
   align-items: center;
   gap: clamp(8px, 1.1vw, 20px);
-  color: var(--plum);
-  font-size: clamp(17px, 2vw, 40px);
+  color: #3b079e;
+  font-size: clamp(17px, 2vw, 26px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -.04em;
   text-decoration: none;
   white-space: nowrap;
 }
-
-.pattern-mark {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  width: 1.08em;
-  aspect-ratio: 1;
-  flex: none;
-}
-.pattern-mark i { border-radius: 2px; background: var(--plum); }
-.pattern-mark i:nth-child(2) { background: var(--lime); border-radius: 100% 2px 2px 2px; }
-.pattern-mark i:nth-child(3) { border-radius: 2px 2px 2px 100%; }
 
 .quiz-details { position: relative; }
 .quiz-details summary {
@@ -58,11 +47,11 @@
   cursor: pointer;
   list-style: none;
   white-space: nowrap;
-  font-size: clamp(12px, 1.35vw, 27px);
+  font-size: clamp(12px, 1.35vw, 17px);
   font-weight: 600;
 }
 .quiz-details summary::-webkit-details-marker { display: none; }
-.quiz-details summary:hover { background: #ebf3d4; }
+.quiz-details summary:hover { background: #f1e7ff; }
 .quiz-details summary:focus-visible { outline: 2px solid var(--plum); outline-offset: 4px; }
 .chevron {
   width: .48em;
@@ -82,7 +71,7 @@
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--ivory);
+  background: #faf7ff;
   box-shadow: 0 8px 24px #20125218;
   font-size: 15px;
   line-height: 1.5;
