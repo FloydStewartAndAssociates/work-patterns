@@ -5,9 +5,9 @@
   align-items: center;
   gap: 4px 24px;
   padding: 14px max(20px, 5vw);
-  border-top: 1px solid #ded1ee;
-  background: #faf7ff;
-  color: #5e577b;
+  border-top: 1px solid var(--line);
+  background: var(--ivory);
+  color: var(--muted);
   font-size: .875rem;
 }
 
@@ -18,7 +18,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #3b079e;
+  color: var(--purple);
   font-weight: 650;
   text-align: left;
   text-decoration: underline;
