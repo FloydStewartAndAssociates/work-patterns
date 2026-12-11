@@ -1,103 +1,259 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#FAF7FF"><meta name="description" content="Explore how you respond at work in ten quick questions."><title>Work Patterns | What kind of person are you at work?</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Work Patterns | Engagement Concept v0.6 DRAFT</title>
 <style>
-:root{--ivory:#faf7ff;--plum:#21144b;--purple:#3b079e;--pink:#b50b68;--muted:#5e577b;--line:#ded1ee;--primary-gradient:linear-gradient(115deg,#5922bb,#b50b6c);--rounded:"Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--plum);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
-button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--plum);outline-offset:4px}a{color:var(--plum)}
-.shell{width:min(100% - 48px,1100px);margin:auto}
-.hero{min-height:calc(100svh - 146px);max-width:1100px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:85px;padding-bottom:110px}.hero>div:first-child{max-width:780px}.overline{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--plum)}h1{font-size:clamp(45px,6.7vw,83px);line-height:1.055;letter-spacing:-.07em;margin:25px 0 29px;font-weight:740;max-width:800px}h1 span{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:.095em;text-underline-offset:.12em}.lead{color:var(--plum);max-width:610px;font-size:19px;line-height:1.72;margin:0 0 6px}.underlead{font-size:19px;color:var(--plum);margin:0 0 37px}.primary{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;border:1px solid var(--plum);border-radius:6px;background:var(--plum);color:var(--ivory);padding:15px 22px;font-weight:650;min-height:56px;transition:background .15s}.primary:hover{background:var(--purple);color:white}.meta{font-size:13px;color:var(--plum);margin-top:22px}.honest{font-size:12px;line-height:1.72;color:var(--plum);max-width:605px;margin-top:35px}.illustration{display:none}
-.section{display:none;min-height:calc(100svh - 146px);background:var(--ivory);padding:78px 0 90px}.section.active{display:block}#home.active{display:flex}.qwrap{max-width:720px;margin:auto}.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.qmeta{font-size:12px;font-weight:650;color:var(--plum)}.bar{margin-top:16px;height:3px;background:var(--line);overflow:hidden}.fill{height:100%;background:var(--plum);width:0;transition:width .2s ease}h2.question{font-size:clamp(30px,4.1vw,48px);line-height:1.19;letter-spacing:-.052em;font-weight:690;margin:40px 0 13px}.helper{font-size:14px;color:var(--plum);margin:0 0 32px}.answers{display:grid;gap:11px}.answer{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;text-align:left;background:var(--ivory);border:1px solid var(--line);border-radius:7px;padding:15px 19px;color:var(--plum);transition:background .15s,border-color .15s}.answer:hover{border-color:var(--plum);background:var(--ivory)}.answer.activeanswer{background:#f9e5f3;border-color:var(--pink)}.answer:disabled{cursor:default}.letter{flex:none;width:30px;height:30px;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;font-weight:650;font-size:12px;color:var(--plum)}.answer span:nth-child(2){flex:1}.answer span:nth-child(3){color:var(--plum)}.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}.secondary{border:0;background:transparent;color:var(--plum);padding:9px 0;font-weight:650}.secondary:hover{text-decoration:underline}.hint{font-size:12px;color:var(--plum)}
-.resultshead{margin:12px 0 29px;font-size:clamp(30px,4vw,46px);line-height:1.17;letter-spacing:-.053em;font-weight:680}.resultcard{border:1px solid var(--line);background:var(--ivory);border-radius:8px;padding:clamp(24px,5vw,44px)}.resultname{font-size:clamp(40px,6vw,65px);line-height:1.06;letter-spacing:-.066em;margin:14px 0 17px;font-weight:710;color:var(--plum)}.resultdesc{font-size:18px;color:var(--plum);line-height:1.7}.rule{height:1px;background:var(--line);margin:27px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:30px}.columns h3{font-size:14px;margin:0 0 8px}.columns p{color:var(--plum);margin:0;font-size:14px}.resultactions{display:flex;gap:15px;flex-wrap:wrap;margin-top:25px;align-items:center}.note{font-size:12px;line-height:1.8;color:var(--plum);margin:20px 0}.research{background:var(--ivory);border:1px solid var(--line);padding:26px;border-radius:7px;margin-top:19px}.research h3{margin:0 0 8px;font-size:16px}.research p{margin:0 0 12px;color:var(--plum);font-size:13px}dialog{border:1px solid var(--line);border-radius:9px;max-width:570px;width:calc(100% - 32px);padding:30px;background:var(--ivory);color:var(--plum);box-shadow:0 18px 65px rgb(0 41 65 / 20%)}dialog::backdrop{background:rgb(0 41 65 / 48%)}dialog h2{margin:0 0 12px;letter-spacing:-.03em;font-size:26px}dialog p{font-size:14px;color:var(--plum)}
-@media(max-width:760px){.shell{width:min(100% - 36px,1100px)}.hero{min-height:calc(100svh - 145px);padding-top:75px;padding-bottom:75px}h1{font-size:clamp(42px,11.5vw,65px)}.lead,.underlead{font-size:17px}.section{padding:46px 0 72px}.columns{grid-template-columns:1fr}.hint{max-width:145px;text-align:right}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+:root{--navy:#19142b;--ink:#282032;--purple:#653c85;--pink:#ed348b;--muted:#716a7a;--line:#e8e1ed;--light:#f9f5fc;--bg:#fdfcff;--green:#25715a;--shadow:0 16px 55px rgba(48,18,72,.075)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #9456db;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.55}.shell{width:min(100% - 40px,1080px);margin:auto}.top{height:76px;background:#fff;border-bottom:1px solid var(--line)}.top .shell{height:100%;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.045em;color:var(--navy)}.brandmark{height:15px;width:15px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 0 0 5px #f8e9f3}.topright{font-size:12px;color:var(--muted)}.draft{padding:8px 14px;text-align:center;background:#f7edf7;color:#613260;font-size:12px;border-bottom:1px solid #eedbe9}.draft strong{font-weight:800}.view{display:none;min-height:calc(100dvh - 171px)}.view.active{display:block}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:center;padding:95px 0 105px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--purple)}h1{font-size:clamp(44px,6vw,77px);letter-spacing:-.065em;line-height:1.075;margin:21px 0 25px;font-weight:790}h1 em{font-style:normal;color:var(--purple)}.lead{font-size:19px;color:#56505f;max-width:650px;line-height:1.75}.small{font-size:13px;color:var(--muted)}.heroaside{background:linear-gradient(152deg,#241531,#59296d 63%,#dd3d8c);border-radius:24px;min-height:380px;position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;padding:30px}.ring{position:absolute;border:1px solid #ffffff37;border-radius:50%;width:380px;height:380px}.ring:nth-child(2){width:240px;height:240px}.ring:nth-child(3){width:130px;height:130px}.herocard{position:relative;z-index:1;background:#ffffffee;border-radius:16px;padding:26px 27px;width:95%;transform:rotate(-4deg);box-shadow:0 20px 40px #14072136}.herocard .mini{font-size:10px;color:var(--purple);font-weight:800;letter-spacing:.12em}.herocard h3{margin:11px 0 7px;line-height:1.2;font-size:24px;letter-spacing:-.045em}.herocard p{font-size:13px;color:#615b66;margin:0}.pillrow{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}.pill{border:1px solid #e9dced;border-radius:100px;padding:6px 12px;color:#653c85;background:#fff;font-size:12px}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 0}.btn{border:1px solid var(--purple);border-radius:10px;padding:13px 19px;min-height:49px;font-weight:700;background:var(--purple);color:#fff;transition:.15s}.btn:hover:not(:disabled){background:#4c2865;transform:translateY(-1px)}.btn.outline{background:#fff;color:var(--purple)}.btn.outline:hover{background:var(--light)}.btn.link{background:transparent;color:var(--purple);border:none;padding-left:0}.panel{max-width:800px;margin:65px auto 100px;padding:0 0 30px}.panelwide{max-width:880px}.card{border:1px solid var(--line);border-radius:19px;background:#fff;padding:clamp(22px,4vw,42px);box-shadow:var(--shadow)}.micro{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.03em}.track{height:7px;border-radius:50px;overflow:hidden;background:#f0eaf4;margin:18px 0 33px}.track span{display:block;background:linear-gradient(90deg,var(--purple),var(--pink));height:100%;width:0;transition:width .25s}.heading{font-size:clamp(29px,4vw,46px);letter-spacing:-.055em;line-height:1.17;margin:14px 0 13px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 28px;font-size:14px}.answers{display:grid;gap:12px}.answer{width:100%;background:#fff;border:1.5px solid #ded6e5;border-radius:11px;padding:18px;display:flex;gap:15px;text-align:left;align-items:center;color:var(--ink);font-weight:550}.answer:hover{background:#fcf9ff;border-color:#b09ac7}.answer.selected{border-color:var(--purple);background:#f8f1fd}.letter{flex:none;width:30px;height:30px;display:grid;place-items:center;background:#f3ebf9;color:var(--purple);border-radius:8px;font-size:12px;font-weight:800}.answer.selected .letter{background:var(--purple);color:#fff}.answer .rank{margin-left:auto;border-radius:99px;padding:5px 9px;background:#f1e7f6;color:#653c85;font-size:11px;font-weight:800}.answer.selected{box-shadow:0 0 0 2px #653c8520}.answer:active{transform:scale(.995)}.reaction .reac-title{font-size:12px!important}.reaction p strong{color:#653c85}.reaction{margin-top:22px;box-shadow:0 10px 30px #653c8514;border:1px solid #e6d5ec;background:linear-gradient(135deg,#fbf5ff,#fff5fa);padding:20px 22px;border-radius:13px;animation:up .26s ease}.reaction .reac-title{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--purple);font-weight:800;letter-spacing:.02em}.reaction p{font-size:18px;line-height:1.55;margin:8px 0 0;font-weight:550;color:var(--navy)}@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.actions{margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:14px}.rname{font-size:clamp(38px,6vw,61px);line-height:1.1;color:var(--purple);font-weight:780;letter-spacing:-.06em;margin:12px 0}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}.tile{border:1px solid var(--line);padding:20px;border-radius:12px;background:#fff}.tile b{font-size:13px;color:var(--navy)}.tile p{font-size:14px;color:#625b6a;margin-bottom:0}.feature{background:var(--light);border:1px solid #ebdced;border-radius:14px;padding:25px;margin:26px 0}.choice{display:block;padding:14px 16px;border:1px solid #ddd5e7;border-radius:10px;margin:10px 0;background:white;cursor:pointer}.choice:has(input:checked){background:#f9f2ff;border-color:var(--purple)}.choice input{accent-color:var(--purple);margin-right:10px}.field{width:100%;border:1px solid #cfc5d7;padding:15px;border-radius:9px;background:#fff;font-size:16px}.disabledform{border:1px dashed #c7b4d3;border-radius:12px;padding:21px;margin-top:20px;background:#fff}.foot{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size:12px;color:var(--muted)}.foot .shell{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}.callout{background:#fff9ec;border:1px solid #f4e2b8;border-radius:12px;padding:16px;font-size:13px;color:#67532b;margin-top:18px}.rule{height:1px;background:var(--line);margin:27px 0}.quiet{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}.hidden{display:none!important}.badge{font-size:11px;color:#793754;background:#fdeaf3;border-radius:40px;padding:5px 10px;display:inline-block;font-weight:800}.skip{font-size:12px;color:var(--muted);background:transparent;border:none;text-decoration:underline;padding:10px}dialog{border:1px solid var(--line);border-radius:18px;padding:30px;max-width:570px;width:calc(100% - 32px);box-shadow:0 16px 65px #190c2945}dialog::backdrop{background:#180d2ba1}@media(max-width:780px){.hero{grid-template-columns:1fr;padding:65px 0;gap:25px}.heroaside{min-height:260px}.herocard{width:75%}.resultgrid,.compare{grid-template-columns:1fr}.panel{margin:35px auto 70px}.topright{display:none}.actions{align-items:stretch}.actions .btn{flex:1}.shell{width:min(100% - 30px,1080px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.invitebox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:15px;border-radius:10px;background:#faf6fd;border:1px solid var(--line)}.invitebox code{font-size:13px;overflow-wrap:anywhere;flex:1;min-width:190px}.segments{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:18px 0 33px;align-items:center;height:12px}.segment{height:7px;background:#e9e2ef;border-radius:99px;transition:background .2s,height .2s,box-shadow .2s}.segment.completed{background:var(--purple)}.segment.current{height:10px;background:linear-gradient(90deg,var(--purple),var(--pink));box-shadow:0 0 0 2px #f2e3f4}@media(max-width:500px){.segments{gap:5px}.segment{height:6px}.segment.current{height:9px}}
 </style>
-<link rel="stylesheet" href="navbar.css?v=marketing-landing">
-<link rel="stylesheet" href="hero.css?v=marketing-landing">
-<link rel="stylesheet" href="quiz.css?v=brand-alignment">
-<link rel="stylesheet" href="results.css?v=brand-alignment">
-<link rel="stylesheet" href="footer.css?v=brand-alignment"></head><body><header id="page-top" class="site-header">
-  <div class="site-header-inner">
-    <a class="wordmark" href="./">
-      <span>Work Patterns</span>
-    </a>
-    <details id="study-details" class="quiz-details">
-      <summary>10 questions <span aria-hidden="true">·</span> 3 min <span class="chevron" aria-hidden="true"></span></summary>
-      <p>Pick the answer closest to how you usually respond at work. You’ll get a short reflection at the end. No account needed.</p>
-    </details>
+<style>
+/* Keep the prototype composition while filling the available screen. */
+body { min-height: 100svh; display: flex; flex-direction: column; }
+.top { flex-shrink: 0; }
+main { flex: 1; display: flex; flex-direction: column; }
+main .view.active { flex: 1; }
+#home.active { display: grid; align-items: center; }
+.shell, .hero > *, .compare > * { min-width: 0; }
+
+/* Increase the prototype's content scale on desktop while keeping its two columns. */
+@media (min-width: 1100px) {
+  .shell { width: 90%; }
+  .hero { gap: clamp(42px, 4vw, 108px); }
+  .hero h1 { font-size: clamp(68px, 5.3vw, 138px); }
+  .lead { max-width: 43ch; font-size: clamp(19px, 1.25vw, 32px); }
+  .heroaside { min-height: clamp(400px, 31vw, 800px); }
+  .herocard { padding: clamp(25px, 2.6vw, 66px); }
+  .herocard h3 { font-size: clamp(24px, 2.3vw, 58px); }
+  .herocard p { font-size: clamp(15px, 1.1vw, 28px); }
+  .ring { scale: clamp(1, calc(100vw / 1440px), 1.8); }
+  .brand { font-size: clamp(20px, 1.45vw, 37px); }
+  .btn, .answer { font-size: clamp(16px, 1.05vw, 27px); padding: .85em 1.2em; }
+  .small, .pill, .eyebrow, .micro, .sub, .topright, .draft, .foot {
+    font-size: clamp(13px, .82vw, 21px);
+  }
+  .panel { max-width: none; }
+  .panel .card { padding: clamp(28px, 3.2vw, 82px); }
+  .heading { font-size: clamp(42px, 3.2vw, 82px); max-width: 32ch; }
+  .rname { font-size: clamp(52px, 4vw, 102px); }
+}
+
+.segments .question-step {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  color: var(--ink, var(--navy));
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 750;
+}
+.segments .question-step.is-answered { background: var(--light, var(--soft)); border-color: var(--purple); }
+.segments .question-step[aria-current="step"] {
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple);
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+.segments .question-step:disabled { opacity: .55; }
+.segments .question-step:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .segments { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+}
+
+.segments { height: auto; align-items: stretch; margin-bottom: 22px; }
+.segments .question-step:not(:disabled):hover { box-shadow: inset 0 0 0 2px currentColor; }
+.segments .question-step:not(:disabled):active { transform: scale(.94); }
+@media (max-width: 600px) {
+  .segments { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+}
+
+
+#result .result-content { padding: 0; overflow: hidden; }
+.result-cinema {
+  position: relative; isolation: isolate; display: grid; align-items: center;
+  min-height: clamp(460px, 40vw, 820px);
+  overflow: hidden; background: #210d1c; color: #fff4e5;
+}
+.cinema-copy { position: relative; z-index: 1; width: 58%; padding: clamp(24px, 5vw, 120px); padding-right: 0; }
+.cinema-copy .micro { color: #ffd6ed; letter-spacing: .13em; }
+.cinema-copy .rname { color: inherit; font: 700 clamp(54px, 6.1vw, 150px)/.93 Georgia, serif; letter-spacing: -.06em; margin: .18em 0; }
+.cinema-copy .lead { color: #f8e4ed; max-width: 35ch; }
+#result .cinema-action { background: #fff4e5; color: #320c25; border-radius: 999px; }
+#result .cinema-action:where(:hover, :focus-visible) { background: #ffd7ed; }
+.portrait-detail { max-width: 42ch; padding: 12px 16px; background: #471530; border-radius: 12px; }
+.cinema-art { position: absolute; inset: 0 0 0 34%; pointer-events: none; }
+.cinema-art img { width: 100%; height: 100%; object-fit: cover; object-position: 58% center; display: block; }
+.cinema-art::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #210d1c, transparent 48%); }
+.cinema-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(108deg, transparent 30%, #fb43934f 48%, transparent 62%); mix-blend-mode: screen; opacity: 0; }
+#result.active .cinema-art img { animation: portrait-reveal 800ms ease-out both; }
+.result-cinema:has([aria-expanded="true"]) .cinema-art::after { animation: portrait-light 900ms ease-out both; }
+#result .resultgrid, #result #nuance, #result .result-content > .buttons { margin-inline: clamp(18px, 3vw, 65px); }
+#result .result-content > .buttons { padding-bottom: 24px; }
+@keyframes portrait-reveal { from { opacity: .15; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+@keyframes portrait-light { from { opacity: 0; transform: translateX(-12%); } 50% { opacity: 1; } to { opacity: 0; transform: translateX(12%); } }
+@media (max-width: 680px) {
+  .result-cinema { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .cinema-copy { order: 1; width: 100%; padding: 0 20px 24px; }
+  .cinema-copy .rname { font-size: clamp(42px, 11vw, 65px); }
+  .cinema-art { position: relative; inset: auto; height: clamp(220px, 60vw, 360px); }
+  .cinema-art::before { background: linear-gradient(0deg, #210d1c, transparent 45%); }
+  #result .buttons > button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #result.active .cinema-art img, .result-cinema:has([aria-expanded="true"]) .cinema-art::after { animation: none; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell"><div class="brand"><span class="brandmark"></span>Work Patterns</div><div class="topright">A workplace reflection experience</div></div></header>
+<div class="draft"><strong>v0.6 DRAFT · Internal concept for Floyd &amp; Jhon.</strong> Group-link sharing and cross-device results are simulated; no answers or emails are submitted or stored online.</div>
+<main>
+<section class="view active" id="home"><div class="shell hero"><div><div class="eyebrow">A SHORT, PLAYFUL LOOK AT WORK</div><h1>What kind of person are you <em>at work?</em></h1><p class="lead">The way you handle a last-minute surprise, help a teammate, or tackle something new can tell a little story about you.</p><p class="lead" style="font-weight:650;color:var(--navy)">Ready to discover yours?</p><div class="pillrow"><span class="pill">10 quick questions</span><span class="pill">Around 3 minutes</span><span class="pill">No account needed</span></div><div class="buttons"><button class="btn" id="solo">Discover my work style →</button><button class="btn outline" id="duo">Join With Others ↗</button></div><p class="small">Join With Others previews a shareable group room: everyone answers on their own phone and sees the same group results once they choose to share. This standalone HTML shows a simulated group, not live phone-to-phone syncing.</p><p class="small">An informal reflection, not a professional personality test or hiring assessment.</p></div><div class="heroaside" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="herocard"><div class="mini">YOUR WORK PATTERNS</div><h3>The way you work has a story.</h3><p>Every choice unlocks a little surprise. Pick one answer — or two if both feel right.</p><div style="display:flex;gap:6px;margin-top:18px"><span class="pill">Curiosity</span><span class="pill">People</span><span class="pill">Possibilities</span></div></div></div></div></section>
+<section class="view" id="quiz"><div class="shell panel"><div class="card"><div class="micro" id="playerlabel">YOUR REFLECTION</div><div class="micro" id="count" style="margin-top:9px">QUESTION 1 OF 10</div><div class="segments" role="group" aria-label="Quiz question navigation" id="progress"></div><div class="eyebrow" id="sectionlabel">HOW YOU APPROACH WORK</div><h2 class="heading" id="qtext" tabindex="-1"></h2><p class="sub">Choose your strongest answer (1). If another fits too, select it as your second choice (2). You can choose just one.</p><div class="answers" id="answers"></div><p class="small" id="pickhint" aria-live="polite">Choose one or two answers. Tap a selected answer to remove it.</p><div class="reaction hidden" id="reaction" aria-live="polite"><div class="reac-title">✦ YOUR INSTANT REACTION</div><p id="reactiontext"></p></div><div class="actions"><button class="btn link" id="prev">← Previous</button><button class="btn" id="next" disabled>Next question →</button></div></div></div></section>
+<section class="view" id="lobby"><div class="shell panel panelwide"><div class="eyebrow">JOIN WITH OTHERS · GROUP ROOM PREVIEW</div><h2 class="heading">One link. Everyone joins in.</h2><p class="lead">Share your group's invitation in WhatsApp, Messenger, or a work chat. Everyone takes the quiz on their own phone. Their shared results would appear here for the whole group.</p><div class="card"><span class="badge">SIMULATION ONLY — NOT A LIVE LINK</span><h3 style="margin-bottom:6px">Your group invitation</h3><p class="small">This address shows what a generated invitation could look like. It is not a working group link, and copying it will not create a real session.</p><div class="invitebox"><code id="inviteurl">https://workpatterns.example/group/DEMO</code><button class="btn outline" id="copyinvite">Copy demo link</button></div><div class="buttons"><button class="btn" id="groupstart">Start my quiz →</button><button class="btn outline" id="adddemo">Simulate a friend's completed result</button></div></div><div class="feature"><h3 style="margin:0 0 8px">Group results preview</h3><p class="small">These participant cards demonstrate what all group members could see. Example participants are marked as simulated.</p><div class="micro" id="lobbycount" aria-live="polite"></div><div class="compare" id="lobbyresults"></div><div class="buttons"><button class="btn outline" id="viewas">Preview another person's screen</button><button class="btn outline" id="returnhome">Back to start</button></div><p class="small" id="viewerlabel" aria-live="polite"></p></div><div class="callout">Real group sessions require secure server storage, unique invitation links, participant consent, and live updates built by Technical. No person's private work or job-search answers should appear in the shared results.</div></div></section>
+<section class="view" id="result"><div class="shell panel panelwide"><div class="eyebrow">YOUR REFLECTION</div><h2 class="heading">There's more to your work story.</h2><div class="card result-content"><div class="result-cinema">
+  <div class="cinema-copy">
+    <div class="micro">YOUR CLOSEST WORK-STYLE REFLECTION</div>
+    <div class="rname" id="resultname"></div>
+    <p id="resultdescription" class="lead"></p>
+    <button type="button" class="btn cinema-action" id="resultPortrait" aria-expanded="false" aria-controls="portraitDetail">
+      <span id="portraitCaption">Explore your style <span aria-hidden="true">→</span></span>
+    </button>
+    <p class="portrait-detail" id="portraitDetail" hidden></p>
   </div>
-</header>
-<main><section id="home" class="section hero active" aria-label="Introduction">
-  <div class="hero-copy">
-    <h1>What kind of person are you <span>at work?</span></h1>
-    <p class="hero-lead">When pressure builds, deadlines approach, or things don't go as planned, everyone reacts differently.</p>
-    <button class="primary" id="start" type="button">Start the quiz <span aria-hidden="true">↗</span></button>
-    <p class="hero-note">A short self-reflection and research quiz about everyday work experiences. Your result is for interest, not a professional personality assessment. This preview does not send or store answers online.</p>
-  </div>
-</section>
-<section class="section" id="quiz" aria-label="Quiz questions">
-  <div class="quiz-shell">
-    <div class="quiz-progress" id="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"></div>
-    <div class="quiz-heading">
-      <p class="quiz-counter" id="counter">Question 1 of 10</p>
-      <p class="quiz-instruction">Choose what feels closest to you</p>
-      <h2 class="question" id="question" tabindex="-1"></h2>
-      <p class="quiz-helper">Think about what you usually do, not what you think you should do.</p>
-    </div>
-    <div class="answers" id="answers"></div>
-    <div class="controls"><button id="back" class="secondary">← Previous question</button><span class="hint">Answers move forward automatically</span></div>
-  </div>
-</section>
-<section class="section" id="result" aria-label="Your result">
-  <div class="result-poster">
-    <div class="poster-heading">
-      <div>
-        <p class="poster-label">Your workplace style</p>
-        <p class="poster-lead">Your answers tell an interesting story.</p>
-        <p class="poster-kicker">Your reflection</p>
-        <h2 id="resultname" tabindex="-1"></h2>
-        <p id="resultdesc"></p>
-      </div>
-    </div>
-    <div class="poster-insights">
-      <div><h3>What this approach can bring</h3><p id="strength"></p></div>
-      <div><h3>A question worth considering</h3><p id="reflection"></p></div>
-    </div>
-    <div class="poster-footer">
-      <div class="poster-actions">
-        <button id="copy">Copy my result</button>
-        <button id="restart">Try again</button>
-      </div>
-      <p role="status" id="copy-status" class="poster-status"></p>
-      <p class="poster-note">This is an informal reflection based on six scenario questions. It is not a validated personality test and must not be used for hiring or evaluating anyone's job performance.</p>
-    </div>
-  </div>
-  <div class="shell poster-details">
-    <p id="nuance"></p>
-    <h3>Thanks for taking part.</h3>
-    <p>These questions also explore people's everyday experiences with work and opportunities. In this preview, your answers stay in this browser session. If you want to keep a copy, you can download your responses yourself.</p>
-    <button class="secondary" id="download">Download my answers ↓</button>
-  </div>
-</section></main>
-<footer class="work-footer" id="work-footer">
-  <p>Work Patterns · Research preview · Answers stay in this browser session</p>
-  <button id="privacy" type="button">How your information is handled</button>
-</footer>
-<dialog id="privacydialog"><h2>Privacy in this preview</h2><p>This page works locally in your browser. Answers are held in temporary page memory while you take the quiz. They are not sent to a server, tracked, or saved in your browser's local storage. Closing or reloading the page clears them.</p><p>If you choose “Download my answers”, a file is saved to your own device. You can delete it at any time. The quiz is an informal reflection rather than a psychological test.</p><p><strong>Before any public launch:</strong> the research organiser, privacy notice, retention arrangements, lawful basis, and a secure submission service must be confirmed and displayed. This preview is not accepting online submissions.</p><form method="dialog"><button class="primary">Close</button></form></dialog>
+  <div class="cinema-art" aria-hidden="true"><img src="result-cinema.webp" alt=""></div>
+</div><div class="resultgrid"><div class="tile"><b>What this approach may bring</b><p id="strength"></p></div><div class="tile"><b>Something to think about</b><p id="reflection"></p></div></div><div class="small" id="nuance"></div><div class="buttons"><button class="btn outline" id="share">Share my result ↗</button><button class="btn outline" id="download">Save my answers ↓</button><button class="btn link" id="retry">Try again</button></div></div><div class="feature" id="nextstep"><span class="badge">OPTIONAL NEXT STEP</span><h2 class="heading" style="font-size:clamp(27px,4vw,38px)">There's more to your story.</h2><p>Your work style is one part of you. Your skills, experiences and ambitions add the rest.</p><p><strong>How do you feel about your current work situation?</strong></p><label class="choice"><input type="radio" name="satisfaction" value="happy"> I'm happy where I am</label><label class="choice"><input type="radio" name="satisfaction" value="somewhat"> It's okay, but I'd like things to improve</label><label class="choice"><input type="radio" name="satisfaction" value="change"> I'd like a change</label><label class="choice"><input type="radio" name="satisfaction" value="notworking"> I'm not currently working</label><p style="margin-top:26px"><strong>Would you consider exploring a new work opportunity?</strong></p><label class="choice"><input type="radio" name="openness" value="yes"> Yes, definitely</label><label class="choice"><input type="radio" name="openness" value="maybe"> Maybe, if it felt right</label><label class="choice"><input type="radio" name="openness" value="no"> Not right now</label><div id="curiosity" class="hidden"><div class="rule"></div><p><strong>Would you like to discover new ways to showcase what you can do?</strong></p><label class="choice"><input type="radio" name="curious" value="yes"> Yes, I'm curious</label><label class="choice"><input type="radio" name="curious" value="maybe"> Maybe, I'd like to hear more</label><label class="choice"><input type="radio" name="curious" value="no"> Not right now</label></div><div class="disabledform hidden" id="interestform"><h3 style="margin:0 0 8px">Be among the first to hear more.</h3><p class="small">We're exploring new ways to help people share their skills and experiences. An email invitation could appear here in a future, approved version.</p><label for="emailmock" class="micro">EMAIL ADDRESS — VISUAL DEMO ONLY</label><input id="emailmock" class="field" type="email" placeholder="you@example.com" disabled><label class="choice" style="font-size:13px"><input type="checkbox" disabled> I would like to receive occasional updates.</label><button class="btn" disabled>Keep me updated</button><p class="small">This is intentionally disabled. No email is collected. The real version needs a privacy notice, an approved consent process, secure storage, and a working unsubscribe option.</p></div><p class="small" id="nointerest" style="display:none">No worries. Your reflection is yours to keep or share.</p><button id="skipnext" class="skip">Skip this section</button></div><div class="buttons" id="duoaction"><button class="btn outline hidden" id="second">Return to group room →</button><button class="btn outline hidden" id="compareshow">See group results →</button></div><p class="quiet">Research preview only. Your answers stay in this page's temporary memory, and are lost if you close or reload it.</p></div></section>
+<section class="view" id="compare"><div class="shell panel panelwide"><span class="eyebrow">PLAY TOGETHER · GROUP MODE</span><h2 class="heading">Your group results are in!</h2><p class="lead">Here is everyone's work-style reflection, side by side. Compare what feels familiar and what surprises you. No winners or losers.</p><div class="micro" id="groupcount" aria-live="polite"></div><div id="comparison" class="compare"></div><div class="callout">This prototype combines your completed result with clearly labelled simulated results. In the real version, each person would answer on their own device and explicitly agree to share. This is a conversation starter, not a measure of compatibility, performance, or suitability for work.</div><div class="buttons"><button class="btn outline" id="sharecompare">Share group results (with permission)</button><button class="btn" id="backhome">Start over →</button></div></div></section>
+</main>
+<footer class="foot"><div class="shell"><span>Work Patterns · Engagement Concept v0.6 DRAFT · 10 Dec 2026 · FSaA Marketing Department · Approval pending</span><button class="btn link" style="font-size:12px;min-height:auto;padding:0" id="privacy">Privacy &amp; prototype limitations</button></div></footer>
+<dialog id="privacymodal"><h2>About this prototype</h2><p>No answers, names, or email addresses are sent to FSaA or to any server by this HTML file. Choices are held in memory only until the page is reloaded or closed. The optional email form is disabled.</p><p>Sharing a result invokes your device's share feature, or copies a short summary for you to send yourself. In group mode, all participants must agree before you share their results.</p><p><strong>Before any public trial:</strong> Floyd must approve purpose and wording, and the team must verify privacy information, legal basis, hosting, submission security, retention, and participant information. Live online group sessions and email capture are proposals, not implemented services. The join-by-link group room is a UI simulation. The demo does not connect across phones or create a real shareable session.</p><button class="btn" id="closeprivacy">Close</button></dialog>
 <script>
-const questions=[{"id": "Q01", "kind": "style", "q": "A last-minute problem appears at work. What is your first instinct?", "a": ["Find a practical fix and get moving", "Take a moment to understand what happened", "Check who is affected and talk it through", "Think of a different way to approach it"], "tags": ["doer", "thinker", "supporter", "explorer"]}, {"id": "Q02", "kind": "style", "q": "You join a team you have never worked with. What feels most natural?", "a": ["Find out what needs doing and offer to help", "Listen and learn how the team operates", "Introduce myself and make people comfortable", "Bring fresh ideas once I understand the goal"], "tags": ["doer", "thinker", "supporter", "explorer"]}, {"id": "Q03", "kind": "style", "q": "Which task would you rather take on?", "a": ["Organising a busy day so things get done", "Spotting issues before they become problems", "Helping two teammates work better together", "Finding a new approach to a familiar challenge"], "tags": ["doer", "thinker", "supporter", "explorer"]}, {"id": "Q04", "kind": "style", "q": "Someone gives you unclear instructions. What do you usually do?", "a": ["Begin with the parts I understand", "Ask specific questions to clear things up", "Talk it over and check expectations", "Suggest a few ways we could tackle it"], "tags": ["doer", "thinker", "supporter", "explorer"]}, {"id": "Q05", "kind": "style", "q": "At the end of a workday, what feels most satisfying?", "a": ["Knowing I made something happen", "Knowing I understood something difficult", "Knowing I helped someone else", "Knowing I tried something new"], "tags": ["doer", "thinker", "supporter", "explorer"]}, {"id": "Q06", "kind": "style", "q": "A plan stops working. What sounds most like you?", "a": ["Adjust the next step and keep moving", "Review what went wrong before changing it", "Bring people together to reset", "Try an alternative nobody has considered"], "tags": ["doer", "thinker", "supporter", "explorer"]}, {"id": "Q07", "kind": "experience", "q": "In the past year, which situation has felt most familiar?", "a": ["Looking for a new job or opportunity", "Starting or changing a role", "Staying in the same role", "Returning to work after time away", "None of these"], "tags": []}, {"id": "Q08", "kind": "experience", "q": "Thinking about job applications, which part is usually most difficult for you?", "a": ["Knowing which opportunities are right for me", "Explaining my experience clearly", "Getting a response after applying", "Understanding what the employer expects", "I have not found it difficult", "I have not applied recently"], "tags": []}, {"id": "Q09", "kind": "experience", "q": "Which part of starting a new job or project feels most uncertain?", "a": ["Knowing what will be expected", "Understanding the people and culture", "Feeling confident in my abilities", "Knowing whether the opportunity is right", "Nothing in particular"], "tags": []}, {"id": "Q10", "kind": "experience", "q": "If you could change one thing about finding work, what would you choose?", "a": ["Clearer information about roles", "A fairer chance to be considered", "Faster, more useful communication", "More ways to learn about the workplace", "Nothing — the current process works for me", "Not sure"], "tags": []}];
-const styles={"doer": {"name": "The Momentum Maker", "short": "You like moving from a problem to a practical next step.", "description": "Your choices suggest that you feel comfortable taking action and making progress when things are uncertain.", "strength": "Helping a group find a starting point and keep moving.", "reflect": "When is it worth slowing down to get more information before acting?"}, "thinker": {"name": "The Thoughtful Solver", "short": "You like making sense of a situation before you act.", "description": "Your choices suggest that understanding details and asking useful questions are important to you.", "strength": "Noticing gaps and bringing clarity to complicated situations.", "reflect": "When might an early experiment teach you more than another round of planning?"}, "supporter": {"name": "The People Anchor", "short": "You notice how people are doing and help a team work together.", "description": "Your choices suggest that communication, trust and shared understanding matter to you at work.", "strength": "Making space for people and keeping collaboration constructive.", "reflect": "How can you protect your own time while being there for others?"}, "explorer": {"name": "The Fresh Thinker", "short": "You enjoy possibilities and finding a different way forward.", "description": "Your choices suggest that you naturally explore options and enjoy trying unfamiliar approaches.", "strength": "Helping others see alternatives when the usual route feels stuck.", "reflect": "Which new idea is worth trying first, and how will you know it worked?"}};
-const ordered=['doer','thinker','supporter','explorer'];
-let pos=0,selected=Array(questions.length).fill(null),busy=false,winning=null;
-const el=id=>document.getElementById(id);
-function show(id){for(const key of ['home','quiz','result']){const node=el(key);node.classList.toggle('active',key===id)}window.scrollTo({top:0,behavior:'instant'})}
-const progressTiles=questions.map(()=>document.createElement('span'));
-el('progress').append(...progressTiles);
-function display(){busy=false;const q=questions[pos];el('counter').textContent=`Question ${pos+1} of ${questions.length}`;el('progress').setAttribute('aria-valuenow',String(pos));progressTiles.forEach((tile,i)=>{tile.classList.toggle('completed',i<pos);tile.classList.toggle('current',i===pos)});el('question').textContent=q.q;el('answers').replaceChildren();q.a.forEach((value,i)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.setAttribute('aria-label',`Option ${i+1}: ${value}`);const letter=document.createElement('span');letter.className='letter';letter.textContent='ABCDEF'[i];const txt=document.createElement('span');txt.textContent=value;const arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');b.append(letter,txt,arrow);if(selected[pos]===i)b.classList.add('activeanswer');b.addEventListener('click',()=>choose(i));el('answers').append(b)});el('back').style.visibility=pos===0?'hidden':'visible';el('question').focus({preventScroll:true})}
-function choose(i){if(busy)return;busy=true;selected[pos]=i;[...el('answers').children].forEach((n,j)=>{n.disabled=true;if(j===i)n.classList.add('activeanswer')});setTimeout(()=>{if(pos<questions.length-1){pos++;display()}else finish()},140)}
-function finish(){const counts={doer:0,thinker:0,supporter:0,explorer:0};questions.forEach((q,i)=>{if(q.kind==='style'&&selected[i]!==null)counts[q.tags[selected[i]]]++});const ranks=ordered.slice().sort((a,b)=>counts[b]-counts[a]||ordered.indexOf(a)-ordered.indexOf(b));winning=ranks[0];let p=styles[winning];el('resultname').textContent=p.name;el('resultdesc').textContent=p.description;el('strength').textContent=p.strength;el('reflection').textContent=p.reflect;el('nuance').textContent=`This is a reflection on your choices, not a fixed label. Your second-closest style was ${styles[ranks[1]].name}. You may work differently in different situations.`;el('copy').textContent='Copy my result';el('copy-status').textContent='';show('result');el('resultname').focus({preventScroll:true})}
-function startQuiz(){el('study-details').open=false;pos=0;selected.fill(null);show('quiz');display()}
-el('start').onclick=startQuiz;el('restart').onclick=startQuiz;el('back').onclick=()=>{if(!busy&&pos>0){pos--;display()}};
-el('privacy').onclick=()=>el('privacydialog').showModal();
-el('copy').onclick=async()=>{const msg=`My Work Patterns reflection: ${styles[winning].name}. ${styles[winning].short} (Informal reflection, not a validated assessment.)`;try{await navigator.clipboard.writeText(msg);el('copy').textContent='Copied';el('copy-status').textContent='Result copied to clipboard.';}catch(e){window.prompt('Copy your result:',msg)}};
-el('download').onclick=()=>{const record={quiz:'Work Patterns research preview',version:'v0.11 DRAFT',result:styles[winning].name,note:'Answers are self-reported and this result is not a validated psychological assessment.',responses:questions.map((q,i)=>({id:q.id,question:q.q,answer:selected[i]===null?null:q.a[selected[i]]}))};const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-work-patterns-answers.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-</script></body></html>
+'use strict';
+const questions=[
+{id:'Q01',kind:'style',q:'A last-minute problem comes up at work. What do you do first?',a:['Find a practical fix and get moving','Take a moment to understand what happened','Check who is affected and talk it through','Think of a different way to approach it'],tags:['doer','thinker','supporter','explorer'],r:['🚨 Plot twist at work! You are already looking for a way forward.', '🔎 Detective mode activated. First, you want the facts.', '🤝 Team radar on. You are checking who needs a hand.', '💡 New route unlocked. You are looking beyond Plan A.']},
+{id:'Q02',kind:'style',q:'You join a team you have never worked with. What feels most natural?',a:['Find out what needs doing and offer to help','Listen and learn how the team operates','Introduce myself and make people comfortable','Bring fresh ideas once I understand the goal'],tags:['doer','thinker','supporter','explorer'],r:['🙌 You spotted a gap and went straight to help.', '🕵️ Quiet observer mode: first learn the team rhythm.', '✨ You are bringing the welcoming energy to the room.', '🚀 Fresh ideas loading… just give you the context first.']},
+{id:'Q03',kind:'style',q:'If you could choose one task for today, which would you pick?',a:['Organising a busy day so things get done','Spotting issues before they become problems','Helping two teammates work better together','Finding a new approach to a familiar challenge'],tags:['doer','thinker','supporter','explorer'],r:['📋 Chaos, meet your checklist. A busy day might be your puzzle.', '🔍 You are spotting the wobble before the tower falls.', '🤝 Teamwork side quest unlocked: bring people together.', '💡 Same challenge, unexpected route. Interesting move.']},
+{id:'Q04',kind:'style',q:'Someone gives you unclear instructions. What do you usually do?',a:['Begin with the parts I understand','Ask specific questions to clear things up','Talk it over and check expectations','Suggest a few ways we could tackle it'],tags:['doer','thinker','supporter','explorer'],r:['🏃 Start with what is clear, then figure out the rest.', '❓ Your superpower today: asking the question nobody asked.', '🗣️ Quick huddle! Better to align than make assumptions.', '🧠 Plan A, B and maybe C? Options are appearing.']},
+{id:'Q05',kind:'style',q:'At the end of your workday, which moment feels most rewarding?',a:['Knowing I made something happen','Knowing I understood something difficult','Knowing I helped someone else','Knowing I tried something new'],tags:['doer','thinker','supporter','explorer'],r:['🏁 That feeling when you can say, “We did it.”', '🧩 Puzzle piece found. Suddenly it all makes sense.', '💜 Helping someone through a hard moment can stick with you.', '🌱 New thing tried. Whether it worked or not, you learned.']},
+{id:'Q06',kind:'style',q:'A plan stops working. What sounds most like you?',a:['Adjust the next step and keep moving','Review what went wrong before changing it','Bring people together to reset','Try an alternative nobody has considered'],tags:['doer','thinker','supporter','explorer'],r:['⚡ Plot twist? You are still finding the next step.', '🔎 Rewind the scene. You want to know what went wrong.', '🤝 Team reset: everyone back on the same page.', '🚪 A closed door? You may be looking for another entrance.']},
+{id:'Q07',kind:'experience',q:'Thinking about the last 12 months, which work situation sounds most like yours?',a:['Looking for a new job or opportunity','Starting or changing a role','Staying in the same role','Returning to work after time away','None of these'],r:['🧭 A possible new chapter. Wonder what is next?', '🎬 New role, new scenes, new things to figure out.', '🏡 Sometimes the real story is how work feels right now.', '🌱 A return can be a fresh start, too.', '✨ Every work story has its own timeline.']},
+{id:'Q08',kind:'experience',q:'If you have applied for jobs, what has been the hardest part?',a:['Knowing which opportunities are right for me','Explaining my experience clearly','Getting a response after applying','Understanding what the employer expects','I have not found it difficult','I have not applied recently'],r:['🧭 Finding the right fit can feel like searching for the right puzzle piece.', '📝 Your story has layers. One form does not always show them.', '📬 The waiting game? Not exactly anyone’s favourite hobby.', '🔍 Sometimes the job ad needs its own instruction manual.', '🙌 Smooth application journey? Love that for you.', '⏳ No recent applications? Thanks for keeping it real.']},
+{id:'Q09',kind:'experience',q:'Imagine starting a new job or project. What would you be most unsure about?',a:['Knowing what will be expected','Understanding the people and culture','Feeling confident in my abilities','Knowing whether the opportunity is right','Nothing in particular'],r:['📋 Clear expectations: a small thing that can change a lot.', '👋 New people, new culture. That is a whole adventure.', '🌱 Confidence does not always show up on day one.', '🧭 The right opportunity matters more than a flashy title.', '😌 Not much uncertainty? That is useful to know too.']},
+{id:'Q10',kind:'experience',q:'If you could improve one thing about finding work, what would you change first?',a:['Clearer information about roles','A fairer chance to be considered','Faster, more useful communication','More ways to learn about the workplace','Nothing — the current process works for me','Not sure'],r:['🔎 Clearer roles would make the picture easier to see.', '⚖️ A fair shot matters. No two stories look exactly alike.', '📨 A useful reply beats radio silence.', '👀 Seeing the workplace before joining? That could help.', '🙌 If the process works for you, that is important too.', '💭 Not sure yet? An honest answer is still an answer.']}
+];
+const styles={doer:{name:'The Momentum Maker',short:'You like moving from a problem to a practical next step.',desc:'Your choices suggest that you feel comfortable taking action and making progress when things are uncertain.',strength:'Helping a group find a starting point and keep moving.',reflect:'When is it worth slowing down to get more information before acting?'},thinker:{name:'The Thoughtful Solver',short:'You like making sense of a situation before you act.',desc:'Your choices suggest that understanding details and asking useful questions are important to you.',strength:'Noticing gaps and bringing clarity to complicated situations.',reflect:'When might an early experiment teach you more than another round of planning?'},supporter:{name:'The People Anchor',short:'You notice how people are doing and help a team work together.',desc:'Your choices suggest that communication, trust and shared understanding matter to you at work.',strength:'Making space for people and keeping collaboration constructive.',reflect:'How can you protect your own time while being there for others?'},explorer:{name:'The Fresh Thinker',short:'You enjoy possibilities and finding a different way forward.',desc:'Your choices suggest that you naturally explore options and enjoy trying unfamiliar approaches.',strength:'Helping others see alternatives when the usual route feels stuck.',reflect:'Which new idea is worth trying first, and how will you know it worked?'}};
+const $=id=>document.getElementById(id);const order=['doer','thinker','supporter','explorer'];let mode='solo',player=0,pos=0,answers=Array(10).fill(null),saved=[],result=null,exampleCount=0,viewer=0;
+function show(id){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id===id));scrollTo({top:0,behavior:'instant'});}
+function resetForm(){document.querySelectorAll('#nextstep input[type=radio]').forEach(x=>x.checked=false);$('curiosity').classList.add('hidden');$('interestform').classList.add('hidden');$('nointerest').style.display='none';}
+function start(m,p=0){mode=m;player=p;pos=0;answers=Array.from({length:questions.length},()=>[]);if(p===0&&m!=='duo')saved=[];resetForm();render();show('quiz')}
+function goToQuestion(questionIndex){
+ pos=questionIndex;
+ render();
+ $('qtext').focus({preventScroll:true});
+ $('progress').scrollIntoView({block:'nearest'});
+}
+function renderQuestionNavigation(){
+ const firstUnanswered=answers.findIndex(picks=>!picks.length);
+ const buttons=questions.map((_,questionIndex)=>{
+  const answered=answers[questionIndex].length>0;
+  const current=questionIndex===pos;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='question-step'+(answered?' is-answered':'');
+  button.textContent=questionIndex+1;
+  button.disabled=!current&&!answered&&questionIndex!==firstUnanswered;
+  button.setAttribute('aria-label','Question '+(questionIndex+1)+(answered?', answered':button.disabled?', locked':''));
+  if(current)button.setAttribute('aria-current','step');
+  button.onclick=()=>goToQuestion(questionIndex);
+  return button;
+ });
+ $('progress').replaceChildren(...buttons);
+}
+function render(){
+ const q=questions[pos], picked=answers[pos]||[];
+ $('playerlabel').textContent=mode==='duo'?`PARTICIPANT ${player+1} · YOUR TURN`:'YOUR REFLECTION';
+ $('count').textContent=`QUESTION ${pos+1} OF ${questions.length}`;
+ renderQuestionNavigation();
+ $('sectionlabel').textContent=q.kind==='style'?'HOW YOU APPROACH WORK':'YOUR EXPERIENCE OF WORK';
+ $('qtext').textContent=q.q;
+ $('answers').replaceChildren();
+ q.a.forEach((a,i)=>{
+  const rank=picked.indexOf(i),b=document.createElement('button');b.type='button';
+  b.className='answer'+(rank!==-1?' selected':'');
+  b.setAttribute('aria-pressed',String(rank!==-1));
+  const num=document.createElement('span');num.className='letter';num.textContent=String(i+1);
+  const label=document.createElement('span');label.textContent=a;b.append(num,label);
+  if(rank!==-1){const badge=document.createElement('span');badge.className='rank';badge.textContent=rank===0?'1st pick':'2nd pick';b.append(badge)}
+  b.onclick=()=>select(i);$('answers').append(b)
+ });
+ $('pickhint').textContent=picked.length===0?'Choose one answer, or two if both fit.':picked.length===1?'Nice choice! You may add a second, or continue.':'Two picks saved. The first counts more in your reflection. Tap either to remove it.';
+ $('prev').style.visibility=pos?'visible':'hidden';$('next').disabled=picked.length===0;
+ $('next').textContent=pos===questions.length-1?'See my reflection →':'Next question →';setReaction()
+}
+function select(i){
+ let picks=answers[pos]||[];
+ if(picks.includes(i))picks=picks.filter(x=>x!==i);
+ else if(picks.length<2)picks=[...picks,i];
+ else picks=[picks[0],i];
+ // Mutually exclusive choices must stand alone.
+ const q=questions[pos],exclusive=q.kind==='experience'?q.a.map((x,n)=>/^(none|not sure|i have not|nothing|i have not applied|i have not found)/i.test(x)?n:-1).filter(n=>n>=0):[];
+ if(exclusive.includes(i)&&picks.includes(i))picks=[i];
+ else if(picks.some(n=>exclusive.includes(n))&&picks.length>1)picks=picks.filter(n=>!exclusive.includes(n));
+ answers[pos]=picks;render()
+}
+function setReaction(){
+ const picks=answers[pos]||[];$('reaction').classList.toggle('hidden',picks.length===0);
+ const q=questions[pos];
+ if(!picks.length){$('reactiontext').textContent='';return}
+ const lead=q.r[picks[0]];
+ $('reactiontext').textContent=picks.length===1?lead:lead+'  '+q.r[picks[1]]+'  Two sides of your work story? We see you. ✨'
+}
+function score(){
+ const counts={doer:0,thinker:0,supporter:0,explorer:0};
+ questions.forEach((q,i)=>{if(q.kind==='style'){const picks=answers[i]||[];picks.forEach((n,rank)=>{counts[q.tags[n]]+=rank===0?1:.5})}});
+ const highest=Math.max(...Object.values(counts));const ties=order.filter(k=>counts[k]===highest);const winner=ties.length===1?ties[0]:null;
+ return{counts,ties,winner,name:winner?styles[winner].name:'A Mixed Work-Style Pattern',description:winner?styles[winner].desc:`Your choices reflect a mix of ${ties.map(t=>styles[t].name).join(', ')}. You may use different approaches depending on the situation.`,strength:winner?styles[winner].strength:'Different situations may bring out different ways of working.',reflect:winner?styles[winner].reflect:'Which approach feels most natural in different situations?'}
+}
+function setPortraitExpanded(expanded){
+ $('resultPortrait').setAttribute('aria-expanded',String(expanded));
+ $('portraitDetail').hidden=!expanded;
+ $('portraitCaption').firstChild.textContent=expanded?'Close style insight ':'Explore your style ';
+ $('portraitCaption').lastElementChild.textContent=expanded?'−':'＋';
+}
+$('resultPortrait').onclick=()=>setPortraitExpanded($('portraitDetail').hidden);
+function finish(){
+ result=score();$('resultPortrait').dataset.style=result.winner||'mixed';
+ $('portraitDetail').textContent=result.strength;setPortraitExpanded(false);if(mode==='duo'){saved=saved.filter(x=>x.demo);saved.unshift({answers:answers.map(x=>x?[...x]:[]),result,demo:false})}
+ $('resultname').textContent=result.name;$('resultdescription').textContent=result.description;
+ $('strength').textContent=result.strength;$('reflection').textContent=result.reflect;
+ $('nuance').textContent='For the first six scenarios, your first choice counts as 1 point and an optional second choice counts as 0.5. The last four questions are about your experiences and do not affect your style reflection. This is for fun and reflection, not hiring or performance evaluation.';
+ $('second').classList.toggle('hidden',mode!=='duo');
+ $('compareshow').classList.toggle('hidden',mode!=='duo');show('result')
+}
+function summary(r){return`My Work Patterns reflection: ${r.name}. ${r.description} (Just for reflection; not a professional assessment.)`}
+async function share(text){if(navigator.share){try{await navigator.share({title:'Work Patterns',text});return}catch(e){if(e.name==='AbortError')return}}if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);alert('Copied! You can paste this into WhatsApp or another chat.');return}catch(e){}}window.prompt('Copy and share this text:',text)}
+$('solo').onclick=()=>start('solo');$('duo').onclick=()=>{saved=[];exampleCount=0;viewer=0;renderGroupLobby();show('lobby')};$('next').onclick=()=>{if(!(answers[pos]||[]).length)return;if(pos===questions.length-1){const missing=answers.findIndex(picks=>!picks.length);if(missing<0)finish();else goToQuestion(missing);}else{pos++;render();$('qtext').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'})}};$('prev').onclick=()=>{if(pos){pos--;render()}};$('retry').onclick=()=>start(mode,player);$('share').onclick=()=>share(summary(result));
+$('download').onclick=()=>{const record={project:'Work Patterns',version:'v0.6 DRAFT engagement concept',purpose:'Personal download only; not an online research submission',reflection:result.name,responses:questions.map((q,i)=>({id:q.id,question:q.q,answers:(answers[i]||[]).map(n=>q.a[n])}))};const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='my-work-patterns-reflection.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+function followup(){const open=document.querySelector('input[name=openness]:checked');$('curiosity').classList.toggle('hidden',!open||open.value==='no');if(!open||open.value==='no'){document.querySelectorAll('input[name=curious]').forEach(x=>x.checked=false);$('interestform').classList.add('hidden');$('nointerest').style.display=open?'block':'none'}else{$('nointerest').style.display='none';}}
+ document.querySelectorAll('input[name=openness]').forEach(e=>e.onchange=followup);document.querySelectorAll('input[name=curious]').forEach(e=>e.onchange=()=>{$('interestform').classList.toggle('hidden',e.value==='no');$('nointerest').style.display=e.value==='no'?'block':'none'});$('skipnext').onclick=()=>{$('nextstep').classList.add('hidden')};
+function createParticipantCard(entry,i){const d=document.createElement('div');d.className='card';const label=document.createElement('div');label.className='micro';label.textContent=entry.demo?`PERSON ${i+1} · SIMULATED EXAMPLE`:`PERSON ${i+1} · YOUR SHARED RESULT`;const h=document.createElement('h3');h.className='rname';h.style.fontSize='30px';h.textContent=entry.result.name;const p=document.createElement('p');p.textContent=entry.result.description;d.append(label,h,p);return d}
+function renderGroupLobby(){const el=$('lobbyresults');el.replaceChildren();$('lobbycount').textContent=`${saved.length} shared result${saved.length===1?'':'s'} in this preview`;saved.forEach((entry,i)=>el.append(createParticipantCard(entry,i)));if(!saved.length){const empty=document.createElement('div');empty.className='small';empty.textContent='No results yet. Start your quiz or simulate a friend joining.';el.append(empty)}$('viewerlabel').textContent=viewer===0?'Viewing as: Person 1 (you). In the live version, every participant sees the same shared result list.':'Viewing as: another participant (simulated). This is the same shared result list.'}
+const demoStyles=['explorer','supporter','doer','thinker'];
+function addDemo(){const key=demoStyles[exampleCount%demoStyles.length];exampleCount++;const p=styles[key];saved.push({result:{name:p.name,description:p.desc},demo:true});renderGroupLobby()}
+$('copyinvite').onclick=()=>share('DEMO ONLY — group links are not active in this HTML prototype. Example of the proposed invitation: https://workpatterns.example/group/DEMO.');
+$('groupstart').onclick=()=>start('duo',0);
+$('adddemo').onclick=addDemo;
+$('viewas').onclick=()=>{viewer=viewer===0?1:0;renderGroupLobby()};
+$('returnhome').onclick=()=>show('home');
+$('second').onclick=()=>{renderGroupLobby();show('lobby')};
+$('compareshow').onclick=()=>{const el=$('comparison');el.replaceChildren();$('groupcount').textContent=`${saved.length} shared result${saved.length===1?'':'s'} in the group preview`;saved.forEach((entry,i)=>el.append(createParticipantCard(entry,i)));show('compare')};
+$('sharecompare').onclick=()=>{if(!confirm('Do you have permission from everyone whose result you want to share?'))return;share(saved.map((x,i)=>`Person ${i+1}${x.demo?' (simulated)':''}: ${x.result.name}`).join('\n')+'\nWork Patterns · concept preview only')};
+$('backhome').onclick=()=>{saved=[];show('home')};
+$('privacy').onclick=()=>$('privacymodal').showModal();$('closeprivacy').onclick=()=>$('privacymodal').close();
+</script>
+</body></html>
