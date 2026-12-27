@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Work Patterns | v0.35 DRAFT — Approval Pending</title>
+<title>Work Patterns | v0.40 DRAFT — Approval Pending</title>
 <meta name="author" content="FSaA Marketing Department">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -142,7 +142,6 @@ dialog p {margin:12px 0}
   .actions .btn {padding-inline:12px}
 }
 .sr-only {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0}
-
 /* The quiz, choice response and artwork share a single panel. */
 #quiz {background:#faf6ff}
 .quest-board {
@@ -269,7 +268,6 @@ dialog p {margin:12px 0}
 .portrait-muted {filter:brightness(0) saturate(100%) invert(10%) sepia(46%) saturate(2356%) hue-rotate(243deg) brightness(88%) contrast(103%) drop-shadow(1px 0 0 var(--rim))}
 .group-start-actions {margin-top:0; margin-bottom:8px}
 details > summary {cursor:pointer; color:var(--deep); font-weight:600; padding:8px 0}
-.result-hook {font-weight:600; text-wrap:balance}
 #quiz-scene[data-active="true"] .portrait {animation:gesture-enter 275ms ease-out both}
 @keyframes gesture-enter {
   from {opacity:.52; transform:translateY(7px) scale(.98)}
@@ -308,11 +306,9 @@ details > summary {cursor:pointer; color:var(--deep); font-weight:600; padding:8
   .share-app svg {width:23px; height:23px}
   .quiz-share-link-row .btn {padding-inline:12px}
 }
-
 .quiz-share-dialog .share-check {display:flex; align-items:center; gap:9px; margin:12px 0; font-weight:600}
 .share-check input {width:19px; height:19px; accent-color:var(--purple)}
 .share-app[aria-disabled="true"] {opacity:.5}
-.result-stage .result-hook {color:#fff; font-weight:600; max-width:31ch}
 .confetti {position:absolute; inset:0; overflow:hidden; pointer-events:none}
 .confetti i {
   position:absolute; left:var(--x); top:-20px; width:9px; height:13px;
@@ -324,7 +320,6 @@ details > summary {cursor:pointer; color:var(--deep); font-weight:600; padding:8
   16% {opacity:1}
   to {opacity:0; transform:translate(var(--drift),320px) rotate(350deg)}
 }
-
 .result-identity h3 {font-size:clamp(1.35rem,3.5vw,1.85rem);color:var(--deep)}
 .result-identity p {margin:7px 0 17px;max-width:69ch}
 .result-evidence h3 {font-size:1.1rem;color:var(--deep)}
@@ -342,7 +337,7 @@ details > summary {cursor:pointer; color:var(--deep); font-weight:600; padding:8
 .result-strength .eyebrow {color:#f5eaff}
 .result-next {background:#effaff;border-color:#d4eef9}
 .resultgrid .eyebrow {margin:0 0 7px}
-.resultgrid h3 {font-size:clamp(1.15rem,2.7vw,1.48rem)}
+.resultgrid h3 {font-size:clamp(1.30rem,2.9vw,1.65rem)}
 .result-send {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 0 8px}
 .result-send p {font-weight:600;color:var(--deep)}
 .result-method {margin-top:5px}
@@ -350,9 +345,6 @@ details > summary {cursor:pointer; color:var(--deep); font-weight:600; padding:8
 @media (max-width:600px) {
   .result-body .resultgrid {grid-template-columns:1fr}
 }
-
-
-
 .prep-mark {margin:22px auto 0;width:min(180px,70%);height:8px;border-radius:99px;background:linear-gradient(110deg,var(--purple),var(--violet),var(--pink),var(--cyan))}
 .followup {margin-top:18px;padding:clamp(15px,3vw,25px);border:1px solid var(--line);border-radius:20px;background:var(--soft);text-align:left}
 .followup fieldset {border:0;margin:0;padding:0;min-width:0}
@@ -363,7 +355,6 @@ details > summary {cursor:pointer; color:var(--deep); font-weight:600; padding:8
 #followup-options label:focus-within {outline:2px solid var(--deep);outline-offset:2px}
 #followup-options input {flex:none;width:19px;height:19px;margin:0;accent-color:var(--purple)}
 .followup-nav {justify-content:space-between}
-
 #followup-email h3 {color:var(--deep);font-size:1.2rem;margin:4px 0 8px}
 #followup-email .micro {display:block;margin-top:14px}
 .updates-consent {display:flex;align-items:center;gap:10px;min-height:46px;margin:6px 0 10px;cursor:pointer}
@@ -371,26 +362,32 @@ details > summary {cursor:pointer; color:var(--deep); font-weight:600; padding:8
 #updates-note {margin-top:9px}
 #group-name-form {margin:12px 0}
 #playerlabel,#result-owner {overflow-wrap:anywhere}
+/* Answer ranks stay visible even when the answer wraps on a phone. */
+.quest-copy .answer .rank {justify-self:start;padding:6px 11px;border-radius:10px;font-size:.92rem;line-height:1.2;color:#fff;background:var(--deep)}
+.quest-copy .answer .rank[data-rank="2"] {background:var(--pink-deep)}
+.result-stage .eyebrow,.resultgrid .eyebrow {font-size:clamp(1rem,1.7vw,1.1rem)}
+.result-stage .result-hook {color:#fff;font-weight:600;max-width:31ch;font-size:clamp(1.12rem,2.5vw,1.4rem)}
+.result-body p,.result-method summary {font-size:clamp(1.13rem,2.3vw,1.35rem);line-height:1.58}
+.result-evidence h3 {font-size:clamp(1.23rem,2.3vw,1.4rem)}
+#result-identity {font-size:clamp(1.21rem,2.6vw,1.48rem)}
+.result-picks .small {font-size:clamp(1.04rem,1.8vw,1.13rem);line-height:1.45}
+.result-picks strong {font-size:clamp(1.12rem,2vw,1.27rem)}
+.result-method p {margin-top:10px}
 </style>
 <!-- Embedded Poppins font licence
 Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
-
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
-
-
 —————————————————————————————-
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 —————————————————————————————-
-
 PREAMBLE
 The goals of the Open Font License (OFL) are to stimulate worldwide
 development of collaborative font projects, to support the font creation
 efforts of academic and linguistic communities, and to provide a free and
 open framework in which fonts may be shared and improved in partnership
 with others.
-
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
 fonts, including any derivative works, can be bundled, embedded,
@@ -399,63 +396,50 @@ names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
 requirement for fonts to remain under this license does not apply
 to any document created using the fonts or their derivatives.
-
 DEFINITIONS
 "Font Software" refers to the set of files released by the Copyright
 Holder(s) under this license and clearly marked as such. This may
 include source files, build scripts and documentation.
-
 "Reserved Font Name" refers to any names specified as such after the
 copyright statement(s).
-
 "Original Version" refers to the collection of Font Software components as
 distributed by the Copyright Holder(s).
-
 "Modified Version" refers to any derivative made by adding to, deleting,
 or substituting — in part or in whole — any of the components of the
 Original Version, by changing formats or by porting the Font Software to a
 new environment.
-
 "Author" refers to any designer, engineer, programmer, technical
 writer or other person who contributed to the Font Software.
-
 PERMISSION & CONDITIONS
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of the Font Software, to use, study, copy, merge, embed, modify,
 redistribute, and sell modified and unmodified copies of the Font
 Software, subject to the following conditions:
-
 1) Neither the Font Software nor any of its individual components,
 in Original or Modified Versions, may be sold by itself.
-
 2) Original or Modified Versions of the Font Software may be bundled,
 redistributed and/or sold with any software, provided that each copy
 contains the above copyright notice and this license. These can be
 included either as stand-alone text files, human-readable headers or
 in the appropriate machine-readable metadata fields within text or
 binary files as long as those fields can be easily viewed by the user.
-
 3) No Modified Version of the Font Software may use the Reserved Font
 Name(s) unless explicit written permission is granted by the corresponding
 Copyright Holder. This restriction only applies to the primary font name as
 presented to the users.
-
 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
 Software shall not be used to promote, endorse or advertise any
 Modified Version, except to acknowledge the contribution(s) of the
 Copyright Holder(s) and the Author(s) or with their explicit written
 permission.
-
 5) The Font Software, modified or unmodified, in part or in whole,
 must be distributed entirely under this license, and must not be
 distributed under any other license. The requirement for fonts to
 remain under this license does not apply to any document created
 using the Font Software.
-
 TERMINATION
 This license becomes null and void if any of the above conditions are
 not met.
-
 DISCLAIMER
 THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
@@ -466,7 +450,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
 -->
 <style>
 #progress button{padding:0;min-width:0;min-height:44px;touch-action:manipulation}
@@ -478,7 +461,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <header class="top">
   <div class="shell">
     <div class="brand">Work <span>Patterns</span></div>
-    <div class="draft" aria-label="Version 0.35 draft, approval pending">v0.35 DRAFT</div>
+    <div class="draft" aria-label="Version 0.40 draft, approval pending">v0.40 DRAFT</div>
   </div>
 </header>
 <main>
@@ -547,8 +530,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="shell reveal-shell">
       <div class="reveal-wrap">
         <p class="eyebrow">10 of 10 complete</p>
-        <h2 class="reveal-title" id="preparing-title" tabindex="-1">Putting your result together…</h2>
-        <p class="lead">Let’s see what your picks say about how you work.</p>
+        <h2 class="reveal-title" id="preparing-title" tabindex="-1">Hold on, we’re working on your result…</h2>
+        <p class="lead">We’re looking at what your choices say about how you work.</p>
         <div class="prep-mark" aria-hidden="true"></div>
       </div>
     </div>
@@ -557,7 +540,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="shell reveal-shell">
       <div class="reveal-wrap">
         <div class="reveal-lineup silhouette-scene" aria-hidden="true"><div class="figures" id="teaserposes"></div><span class="reveal-seal">?</span></div>
-        <h2 class="reveal-title" id="reveal-title" tabindex="-1">Your result is ready 👀</h2>
+        <h2 class="reveal-title" id="reveal-title" tabindex="-1">We’re working on your result…</h2>
+        <p class="lead">In the meantime, you can answer these quick questions or skip ahead.</p>
         <div class="followup">
           <p class="eyebrow" id="followup-count"></p>
           <fieldset id="followup-choices">
@@ -595,6 +579,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div class="figures" id="resultposes" aria-hidden="true"></div>
           <div class="confetti" id="confetti" aria-hidden="true"></div>
         </div>
+
         <div class="result-body">
           <div class="result-identity">
             <h3>Who you really are at work</h3>
@@ -618,7 +603,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <p>What did your friends get?</p>
             <button class="btn" id="share">Share</button>
           </div>
-          <details class="result-method"><summary>How your result was worked out</summary><p class="small" id="nuance"></p></details>
+          <details class="result-method"><summary>How your result was worked out</summary><p class="small" id="nuance"></p><p id="result-pattern"></p><p id="result-detail"></p></details>
         </div>
       </div>
       <div class="buttons" id="duoaction">
@@ -647,7 +632,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 <footer class="foot">
   <div class="shell">
-    <span>Work Patterns · v0.35 DRAFT — Approval Pending · 16 December 2026 · FSaA Marketing Department</span>
+<span>Work Patterns · v0.40 DRAFT — Approval Pending · 23 December 2026 · FSaA Marketing Department</span>
     <button class="btn link" id="privacy">About this draft and your privacy</button>
   </div>
 </footer>
@@ -656,7 +641,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <p>Answers stay on this page during your visit. The optional answers are cleared when you open your result. The email preview clears the address and sends nothing.</p>
   <p>The Share quiz menu gives you the private review link and options to open messaging apps. You choose the recipient and send it yourself. Group comparisons inside the quiz are a demo on this device.</p>
   <p>Work Patterns is a short reflection. Its results are for personal use and conversation.</p>
-  <p class="small"><strong>Version history</strong><br>v0.12 DRAFT — centred homepage and engagement quiz.<br>v0.13 DRAFT — plain-language questions and the first silhouette draft.<br>v0.14 DRAFT — realistic silhouettes, integrated quiz layout and a more personal reveal.<br>v0.15 DRAFT — answer-specific gestures, revised result writing and a single WhatsApp sharing step.<br>v0.16 DRAFT — Share quiz menu for WhatsApp, Instagram, Messenger and copying the link.<br>v0.17 DRAFT — round app icons in the Share quiz menu and a Messages option.<br>v0.18 DRAFT — group entry and quiz sharing in one home-screen pop-up.<br>v0.19 DRAFT — group mode opens directly to sharing options.<br>v0.20 DRAFT — clearer hero choices, an email invitation and an explicit skip on the email step.<br>v0.21 DRAFT — short, plain-English reactions for one answer or two.<br>v0.22 DRAFT — more personal reactions in everyday English.<br>v0.23 DRAFT — updated hero buttons and question 2’s reaction about welcoming people.<br>v0.24 DRAFT — visible email field, a skip link below and clearer wording on saving a copy.<br>v0.25 DRAFT — numbered question progress and updated colours, gradients and button styles.<br>v0.26 DRAFT — result card, confetti, shared app picker and Story image.<br>v0.27 DRAFT — answer highlights, a strength for each work style and a small next step.<br>v0.28 DRAFT — simplified the email step.<br>v0.29 DRAFT — work-style descriptions, strengths and weaknesses.<br>v0.30 DRAFT — free result first, with an optional deeper breakdown.<br>v0.31 DRAFT — answer-based work plan before the free reveal.<br>v0.32 DRAFT — short reveal transition and three optional questions before results.<br>v0.33 DRAFT — optional email opt-in preview at step three.<br>v0.34 DRAFT — revised email invitation and button copy.<br>v0.35 DRAFT — updated quiz questions, scoring and Group Mode name entry. Internal review, approval pending.</p>
+<p class="small"><strong>Version history</strong><br>v0.12 DRAFT — centred homepage and engagement quiz.<br>v0.13 DRAFT — plain-language questions and the first silhouette draft.<br>v0.14 DRAFT — realistic silhouettes, integrated quiz layout and a more personal reveal.<br>v0.15 DRAFT — answer-specific gestures, revised result writing and a single WhatsApp sharing step.<br>v0.16 DRAFT — Share quiz menu for WhatsApp, Instagram, Messenger and copying the link.<br>v0.17 DRAFT — round app icons in the Share quiz menu and a Messages option.<br>v0.18 DRAFT — group entry and quiz sharing in one home-screen pop-up.<br>v0.19 DRAFT — group mode opens directly to sharing options.<br>v0.20 DRAFT — clearer hero choices, an email invitation and an explicit skip on the email step.<br>v0.21 DRAFT — short, plain-English reactions for one answer or two.<br>v0.22 DRAFT — more personal reactions in everyday English.<br>v0.23 DRAFT — updated hero buttons and question 2’s reaction about welcoming people.<br>v0.24 DRAFT — visible email field, a skip link below and clearer wording on saving a copy.<br>v0.25 DRAFT — numbered question progress and updated colours, gradients and button styles.<br>v0.26 DRAFT — result card, confetti, shared app picker and Story image.<br>v0.27 DRAFT — answer highlights, a strength for each work style and a small next step.<br>v0.28 DRAFT — simplified the email step.<br>v0.29 DRAFT — work-style descriptions, strengths and weaknesses.<br>v0.30 DRAFT — free result first, with an optional deeper breakdown.<br>v0.31 DRAFT — answer-based work plan before the free reveal.<br>v0.32 DRAFT — short reveal transition and three optional questions before results.<br>v0.33 DRAFT — optional email opt-in preview at step three.<br>v0.34 DRAFT — revised email invitation and button copy.<br>v0.35 DRAFT — updated quiz questions, scoring and Group Mode name entry.<br>v0.36 DRAFT — visible first and second choices on work-style questions.<br>v0.37 DRAFT — updated waiting copy and larger, more detailed results.<br>v0.38 DRAFT — personality-first result layout and answer-by-answer explanations.<br>v0.39 DRAFT — restored result hero and clarified answer choices.<br>v0.40 DRAFT — compact results with larger text. Internal review, approval pending.</p>
   <form method="dialog"><button class="btn">Close</button></form>
 </dialog>
 <dialog class="quiz-share-dialog" id="quiz-share-modal" aria-labelledby="quiz-share-title">
@@ -708,8 +693,8 @@ const questions = [
   {"id": "Q05", "kind": "style", "q": "You finish a long day feeling pretty good. What made it worth it?", "a": ["I finally finished something important", "I solved a problem that had me stuck", "I made someone's day easier", "I came up with something that actually worked"], "reactions": ["That’s the good kind of tired: something important is done.", "That little moment when it finally clicks can make the whole day.", "Making someone else’s day easier can make yours too.", "There’s a good feeling in watching your idea actually work."], "tags": order},
   {"id": "Q06", "kind": "style", "q": "You're working with someone who does things very differently from you. What do you do?", "a": ["Focus on getting the job done together", "Ask why they prefer doing it that way", "Talk about how we can work better together", "See if we can combine both our ideas"], "reactions": ["You’d keep the job moving, even if you work in different ways.", "You want to know what makes their way work for them.", "You’d have the chat that makes the next job easier for both of you.", "Two ways of doing it might give you a third way worth trying."], "tags": order},
   {"id": "Q07", "kind": "experience", "q": "Which of these have you done in the past 12 months?", "a": ["Looked for a job or paid work", "Started a new job or changed roles", "Worked in the same role", "Returned to work after a break", "None of these"], "reactions": ["Looking for work can feel like a job of its own.", "A new role brings a lot to learn.", "Even the same role can bring new things to learn.", "Getting back into work can take some getting used to.", "Sounds like your year took a different path."]},
-  {"id": "Q08", "kind": "experience", "q": "If you looked for work in the past year, what was the hardest part?", "a": ["Finding jobs that suited me", "Showing what I'm good at", "Getting a reply after applying", "Understanding what employers wanted", "Nothing was particularly hard", "I didn't look for work"], "reactions": ["Finding something that fits can take longer than filling in the form.", "A form can miss the best parts of what you do.", "The waiting can feel longer than the application.", "It’s hard to apply when you’re guessing what they want.", "Sounds like the search went fairly smoothly for you.", "This one was easy to rule out."]},
-  {"id": "Q09", "kind": "experience", "q": "If you started a new job tomorrow, what would worry you most?", "a": ["Not knowing what I'm supposed to do", "Not fitting in with the team", "Not being good enough at the work", "Not knowing if I'd enjoy the job", "Nothing would really worry me"], "reactions": ["A clear idea of what to do can make day one a lot easier.", "Finding your place in the team can feel like part of the job.", "It can take a little time to see what you’re capable of there.", "It makes sense to wonder if the day-to-day would suit you.", "You sound ready to see what day one brings."]},
+{"id": "Q08", "kind": "experience", "q": "If you looked for work in the past year, what was the hardest part?", "a": ["Finding jobs that suited me", "Showing what I'm good at", "Getting a reply after applying", "Understanding what employers wanted", "Nothing was particularly hard", "I didn't look for work"], "reactions": ["Finding something that fits can take longer than filling in the form.", "A form can miss the best parts of what you do.", "The waiting can feel longer than the application.", "It’s hard to apply when you’re guessing what they want.", "Sounds like the search went fairly smoothly for you.", "This question is about people who looked for work, so you can move on."]},
+{"id": "Q09", "kind": "experience", "q": "If you started a new job tomorrow, what would worry you most?", "a": ["Not knowing what I'm supposed to do", "Not fitting in with the team", "Not being good enough at the work", "Not knowing if I'd enjoy the job", "Nothing would really worry me"], "reactions": ["A clear idea of what to do can make day one a lot easier.", "Finding your place in the team can feel like part of the job.", "It can take a little time to see what you’re capable of there.", "It makes sense to wonder if the day-to-day would suit you.", "None of these worries stands out for you."]},
   {"id": "Q10", "kind": "experience", "q": "What would make looking for work easier for you?", "a": ["Job ads that explain things clearly", "More chances to show what I can do", "Getting replies instead of being ignored", "Seeing what a workplace is really like", "Nothing needs to change for me", "I'm not sure"], "reactions": ["You’d like to know what the job is before you spend time applying.", "You want a chance to show your work in your own way.", "Even a quick reply beats being left guessing.", "A look inside can tell you more than a page of promises.", "Sounds like the current way works for you.", "It’s fine if nothing jumps out yet."]},
 ];
 
@@ -779,6 +764,7 @@ const resultStories = {
     title: 'You help people get unstuck',
     strength: 'A quick first step gives everyone something they can see, try or change.',
     identity: 'You make things happen. When a job feels stuck, you look for one thing you can do right now.',
+    detail: 'You like to give the work a push when it’s stuck. A short test, a task you can finish, or a clear next step can give everyone something to work with. On a busy team, you may be the person who turns a long chat into a job someone can start.',
     weaknessTitle: 'You can jump in too fast',
     weakness: 'Your first move can be so quick that you miss a detail that would have changed the plan.'
   },
@@ -787,6 +773,7 @@ const resultStories = {
     title: 'You catch the thing everyone skimmed past',
     strength: 'One good question from you can save the team a whole afternoon.',
     identity: 'You like to understand what’s really going on. If something feels off, you ask the question that gets people to look closer.',
+    detail: 'You like to know what’s really happening before you decide what to do. You might listen for a bit, ask a clear question, or look for the reason a problem keeps coming back. That extra attention can help the team fix the right thing and save doing it all twice.',
     weaknessTitle: 'You can get stuck thinking it through',
     weakness: 'When there’s still one more thing to check, you can put off a small step that would give you an answer.'
   },
@@ -795,6 +782,7 @@ const resultStories = {
     title: 'You hear from the people others miss',
     strength: 'Getting the quiet person into the chat can change what the team decides.',
     identity: 'You notice how work feels for the people doing it. When the team is busy, you still make time to hear who’s been left out.',
+    detail: 'You pay attention to how people work together. That can mean asking what others have noticed, making sure everyone understands the job, or giving someone a hand. When people feel heard and know what’s expected, it’s easier for the whole team to get moving.',
     weaknessTitle: 'You can take on too much',
     weakness: 'You may say yes before checking how much time you have or what help the other person actually needs.'
   },
@@ -803,6 +791,7 @@ const resultStories = {
     title: 'You give a stuck team another way out',
     strength: 'Your new idea can save a plan everyone was ready to give up on.',
     identity: 'You see more than one way to get things done. When the usual way stops helping, you’re quick to suggest something people can try.',
+    detail: 'You look for options when the usual way feels stuck. You might try an idea on a small task, suggest a different route, or put two people’s ideas together. You give the team something else to try when everyone keeps going in circles.',
     weaknessTitle: 'You can move on from ideas too soon',
     weakness: 'You might want to try the next idea before giving the first one enough time to work.'
   },
@@ -811,6 +800,7 @@ const resultStories = {
     title: 'You have more than one way to help',
     strength: 'You can change your move when the work or the people around you need something different.',
     identity: 'You use different sides of yourself at work. You might get things moving in one moment and give people time to talk in the next.',
+    detail: 'You draw on more than one way of working. The choices below show where each approach felt right to you. When several options feel useful, asking what the job needs right now can help you pick a place to start.',
     weaknessTitle: 'You can take longer to pick a first step',
     weakness: 'When several ways feel right, you can spend more time choosing than getting started.'
   }
@@ -825,6 +815,13 @@ const resultAngles = [
   'When someone works differently from you'
 ];
 
+const workMoves = {
+  doer:'getting things moving',
+  thinker:'finding out what’s really going on',
+  supporter:'working it out with other people',
+  explorer:'trying a different way'
+};
+
 function addResultStory() {
   const story = resultStories[result.winner || 'mixed'];
   const picks = questions.flatMap((question, index) => question.kind === 'style'
@@ -834,7 +831,15 @@ function addResultStory() {
   const first = representative(result.ties[0]);
   const second = result.winner
     ? picks.find(pick => pick.tag === result.winner && pick.index !== first.index)
-    : representative(result.ties[1]);
+    : picks.find(pick => pick.tag === result.ties[1] && pick.index !== first.index) || representative(result.ties[1]);
+  const top = result.winner;
+  const firstCount = picks.filter(pick => pick.rank === 0 && pick.tag === top).length;
+  const secondCount = picks.filter(pick => pick.rank === 1 && pick.tag === top).length;
+  const countLabel = (count, rank) => count + ' ' + rank + ' ' + (count === 1 ? 'choice' : 'choices');
+  const pattern = top
+    ? 'Across the six work questions, ' + [firstCount && countLabel(firstCount, 'first'), secondCount && countLabel(secondCount, 'second')].filter(Boolean).join(' and ') + ' pointed to ' + workMoves[top] + '. That was your strongest pattern.'
+    : 'Your choices gave equal weight to ' + new Intl.ListFormat('en', {type:'conjunction'}).format(result.ties.map(tag => workMoves[tag])) + '. The picks below show where those approaches came up.';
+  $('result-pattern').textContent = pattern;
   $('resultdescription').textContent = story.hook;
   $('resulttwist').replaceChildren(...[first, second].filter(Boolean).map(pick => {
     const item = document.createElement('li');
@@ -849,6 +854,7 @@ function addResultStory() {
   $('strength-title').textContent = story.title;
   $('strength').textContent = story.strength;
   $('result-identity').textContent = story.identity;
+  $('result-detail').textContent = story.detail;
   $('weakness-title').textContent = story.weaknessTitle;
   $('weakness').textContent = story.weakness;
   showRevealArt();
@@ -872,6 +878,9 @@ function start(nextMode) {
   render();
   show('quiz');
 }
+
+const ranksChoices = q => q.kind === 'style' || q.id === 'Q10';
+const standsAlone = (q, option) => (q.id === 'Q07' || q.id === 'Q10') && option >= 4;
 
 function render() {
   const q = questions[pos], picked = answers[pos];
@@ -902,7 +911,9 @@ function render() {
   }
   $('sectionlabel').textContent = q.kind === 'style' ? 'How you approach tasks' : 'Your experience of work';
   $('qtext').textContent = q.q;
-  $('question-help').textContent = q.id === 'Q07' ? 'Select all that apply.' : 'Choose one answer.';
+  $('question-help').textContent = q.id === 'Q07' ? 'Select all that apply. “None of these” stands on its own.'
+    : q.id === 'Q10' ? 'Pick what would help most, then add a second choice if you like. The last two answers stand on their own.'
+    : ranksChoices(q) ? 'Choose your first choice, then add a second if it fits.' : 'Choose one answer.';
   $('answers').replaceChildren();
   q.a.forEach((answer, i) => {
     const button = document.createElement('button');
@@ -915,6 +926,12 @@ function render() {
     const label = document.createElement('span');
     label.textContent = answer;
     button.append(number, label);
+    if (ranksChoices(q)) {
+      const badge = document.createElement('span');
+      badge.className = 'rank';
+      badge.hidden = true;
+      button.append(badge);
+    }
     button.onclick = () => select(i);
     $('answers').append(button);
   });
@@ -926,24 +943,54 @@ function render() {
 function select(i) {
   const q = questions[pos], picks = answers[pos];
   if (picks.includes(i)) answers[pos] = picks.filter(n => n !== i);
-  else if (q.id !== 'Q07' || i === 4) answers[pos] = [i];
-  else answers[pos] = [...picks.filter(n => n !== 4), i];
+  else if (standsAlone(q, i) || (!ranksChoices(q) && q.id !== 'Q07')) answers[pos] = [i];
+  else {
+    const otherPicks = picks.filter(option => !standsAlone(q, option));
+    answers[pos] = [...(ranksChoices(q) ? otherPicks.slice(0,1) : otherPicks), i];
+  }
   updateSelection();
 }
+
+const reactionActions = [
+  ['try a quick fix','check what caused it','ask what others noticed','look for a different way'],
+  ['get started','listen first','get to know the group','share an idea once you know the goal'],
+  ['finish something left undone','get to the bottom of a problem','give someone a hand','try out an idea'],
+  ['start with what you know','ask about the confusing parts','talk it through','suggest another way'],
+  ['finish something important','solve a tough problem','make someone’s day easier','come up with something that works'],
+  ['keep the job moving','ask why their way works','talk about working together','combine your ideas']
+];
 
 function updateSelection() {
   const q = questions[pos], picked = answers[pos];
   Array.from($('answers').children).forEach((button, i) => {
-    const selected = picked.includes(i);
+    const rank = picked.indexOf(i);
+    const selected = rank !== -1;
     button.classList.toggle('selected', selected);
     button.setAttribute('aria-pressed', String(selected));
+    if (ranksChoices(q)) {
+      const badge = button.lastElementChild;
+      badge.hidden = !selected || standsAlone(q, i);
+      badge.textContent = selected ? ['1st choice','2nd choice'][rank] : '';
+      badge.dataset.rank = rank + 1;
+    }
   });
   $('next').disabled = !picked.length;
   const firstEmpty = answers.findIndex(items => !items.length);
   Array.from($('progress').children).forEach((button,n) => {
     button.disabled = firstEmpty !== -1 && n > firstEmpty;
   });
-  const reaction = picked.length > 1 ? 'You’ve had a few different things going on with work this year.' : q.reactions[picked[0]] || '';
+  const [first, second] = picked;
+  let reaction = q.reactions[first] || '';
+  if (second !== undefined) {
+    if (q.id === 'Q10') {
+      const changes = ['clearer job ads','more chances to show your skills','a reply after applying','a look inside the workplace'];
+      reaction = `You’d like ${changes[first]}, with ${changes[second]} also making the search easier.`;
+    } else {
+      reaction = q.kind === 'style'
+        ? `You’d ${reactionActions[pos][first]} and ${reactionActions[pos][second]}.`
+        : 'You’ve had a few different things going on with work this year.';
+    }
+  }
   $('reaction').classList.toggle('reaction-empty', !reaction);
   $('reactiontext').textContent = reaction;
   updateAnswerArt();
@@ -952,7 +999,8 @@ function updateSelection() {
 function score() {
   const counts = {doer:0,thinker:0,supporter:0,explorer:0};
   questions.forEach((q,i) => {
-    if (q.kind === 'style') counts[q.tags[answers[i][0]]]++;
+    if (q.kind !== 'style') return;
+    answers[i].forEach((option, rank) => { counts[q.tags[option]] += rank === 0 ? 1 : .5; });
   });
   const highest = Math.max(...Object.values(counts));
   const ties = order.filter(key => counts[key] === highest);
@@ -1010,7 +1058,7 @@ function finish() {
   $('resultname').textContent = result.name;
   $('result-owner').textContent = duo() ? participantName + '’s Work Personality' : 'My Work Patterns result';
   addResultStory();
-  $('nuance').textContent = 'Your work style comes from the first six quiz questions. The other answers do not affect it.';
+  $('nuance').textContent = 'Your work style comes from the first six questions. First choices count twice as much as second choices.';
   $('group-status').textContent = '';
   for (const id of ['second','compareshow','group-add-own']) $(id).classList.toggle('hidden', !duo());
   const groupEntry = saved.find(entry => entry.id === participantId);
@@ -1031,7 +1079,7 @@ function reveal() {
   playConfetti();
 }
 
-const reviewLink = 'https://chatgpt.com/space/page_f9fe01e3fd008191bfaec98afc23093f';
+const reviewLink = 'https://chatgpt.com/space/page_6351bf37bb2c8191a2efc9ece44175be';
 const quizPage = window.top === window && /^(https?:)$/.test(location.protocol) ? new URL(location.href) : null;
 const quizLink = quizPage ? new URL(quizPage.pathname,quizPage.origin).href : reviewLink;
 const inviteLink = quizPage ? quizLink + '?mode=group' : reviewLink;
