@@ -456,7 +456,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #progress button:disabled{cursor:default;opacity:.65}
 #progress button:focus-visible{outline:3px solid currentColor;outline-offset:2px;box-shadow:0 0 0 4px var(--deep)}
 @media(max-width:640px){#progress{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0 16px;height:auto}}
-</style></head>
+</style><meta name="rooms-api" content="https://fsaa-quiz-rooms.loydie319.workers.dev/rooms">
+<link rel="stylesheet" href="friends.css">
+<script src="friends.js"></script>
+</head>
 <body>
 <header class="top">
   <div class="shell">
@@ -502,30 +505,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </div>
   </section>
-  <section class="view" id="lobby" aria-labelledby="lobby-title">
-    <div class="shell panel panelwide">
-      <h2 class="heading" id="lobby-title" tabindex="-1">Try it with a group</h2>
-      <p class="lead">Take the quiz and compare work styles in your group chat.</p>
-      <div class="card">
-        <div class="buttons group-start-actions">
-          <button class="btn" id="groupstart">Start my quiz</button>
-          <button class="btn outline" id="invitegroup">Share quiz</button>
-          <button class="btn link" id="returnhome">Back to start</button>
-        </div>
-        <p class="small">Each person takes the quiz separately.</p>
-      </div>
-      <details class="feature">
-        <summary>Try the group results demo</summary>
-        <p class="small" id="lobbycount" role="status"></p>
-        <div class="compare" id="lobbyresults"></div>
-        <div class="buttons">
-          <button class="btn outline" id="adddemo">Add a simulated participant</button>
-          <button class="btn outline" id="viewas" aria-pressed="false">Preview another person’s view</button>
-        </div>
-        <p class="small" id="viewerlabel" role="status"></p>
-      </details>
-    </div>
-  </section>
+
   <section class="view" id="preparing" aria-labelledby="preparing-title">
     <div class="shell reveal-shell">
       <div class="reveal-wrap">
@@ -606,29 +586,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <details class="result-method"><summary>How your result was worked out</summary><p class="small" id="nuance"></p><p id="result-pattern"></p><p id="result-detail"></p></details>
         </div>
       </div>
-      <div class="buttons" id="duoaction">
-        <button class="btn outline hidden" id="second">Return to group room</button>
-        <button class="btn outline hidden" id="compareshow">See group results</button>
-        <button class="btn outline hidden" id="group-add-own">Add my result to the demo</button>
-      </div>
-      <p class="status" id="group-status" role="status"></p>
+      <button id="friends-results" class="work" hidden>Compare with friends</button>
+
     </div>
   </section>
-  <section class="view" id="compare" aria-labelledby="compare-title">
-    <div class="shell panel panelwide">
-      <h2 class="heading" id="compare-title" tabindex="-1">Compare group results</h2>
-      <p class="lead">See what your group has in common and what might start a good conversation.</p>
-      <p class="micro" id="groupcount" role="status"></p>
-      <div id="comparison" class="compare"></div>
-      <p class="callout">This demo runs on this device. It can show your result if you choose to add it, along with clearly marked examples. Group cards show only work-style summaries.</p>
-      <div class="buttons">
-        <button class="btn outline" id="sharecompare">Share</button>
-        <button class="btn outline" id="backtolobby">Back to group room</button>
-        <button class="btn link" id="backhome">Start over</button>
-      </div>
-      <p class="status" id="compare-status" role="status"></p>
-    </div>
-  </section>
+
 </main>
 <footer class="foot">
   <div class="shell">
@@ -639,7 +601,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <dialog id="privacymodal" aria-labelledby="privacy-title">
   <h2 id="privacy-title">About this draft</h2>
   <p>Answers stay on this page during your visit. The optional answers are cleared when you open your result. The email preview clears the address and sends nothing.</p>
-  <p>The Share quiz menu gives you the private review link and options to open messaging apps. You choose the recipient and send it yourself. Group comparisons inside the quiz are a demo on this device.</p>
+  <p>Only your nickname and result are shared with your room if you choose to share. Rooms expire after 24 hours.</p>
   <p>Work Patterns is a short reflection. Its results are for personal use and conversation.</p>
 <p class="small"><strong>Version history</strong><br>v0.12 DRAFT — centred homepage and engagement quiz.<br>v0.13 DRAFT — plain-language questions and the first silhouette draft.<br>v0.14 DRAFT — realistic silhouettes, integrated quiz layout and a more personal reveal.<br>v0.15 DRAFT — answer-specific gestures, revised result writing and a single WhatsApp sharing step.<br>v0.16 DRAFT — Share quiz menu for WhatsApp, Instagram, Messenger and copying the link.<br>v0.17 DRAFT — round app icons in the Share quiz menu and a Messages option.<br>v0.18 DRAFT — group entry and quiz sharing in one home-screen pop-up.<br>v0.19 DRAFT — group mode opens directly to sharing options.<br>v0.20 DRAFT — clearer hero choices, an email invitation and an explicit skip on the email step.<br>v0.21 DRAFT — short, plain-English reactions for one answer or two.<br>v0.22 DRAFT — more personal reactions in everyday English.<br>v0.23 DRAFT — updated hero buttons and question 2’s reaction about welcoming people.<br>v0.24 DRAFT — visible email field, a skip link below and clearer wording on saving a copy.<br>v0.25 DRAFT — numbered question progress and updated colours, gradients and button styles.<br>v0.26 DRAFT — result card, confetti, shared app picker and Story image.<br>v0.27 DRAFT — answer highlights, a strength for each work style and a small next step.<br>v0.28 DRAFT — simplified the email step.<br>v0.29 DRAFT — work-style descriptions, strengths and weaknesses.<br>v0.30 DRAFT — free result first, with an optional deeper breakdown.<br>v0.31 DRAFT — answer-based work plan before the free reveal.<br>v0.32 DRAFT — short reveal transition and three optional questions before results.<br>v0.33 DRAFT — optional email opt-in preview at step three.<br>v0.34 DRAFT — revised email invitation and button copy.<br>v0.35 DRAFT — updated quiz questions, scoring and Group Mode name entry.<br>v0.36 DRAFT — visible first and second choices on work-style questions.<br>v0.37 DRAFT — updated waiting copy and larger, more detailed results.<br>v0.38 DRAFT — personality-first result layout and answer-by-answer explanations.<br>v0.39 DRAFT — restored result hero and clarified answer choices.<br>v0.40 DRAFT — compact results with larger text. Internal review, approval pending.</p>
   <form method="dialog"><button class="btn">Close</button></form>
@@ -860,8 +822,8 @@ function addResultStory() {
   showRevealArt();
 }
 const $ = id => document.getElementById(id);
-let participantName = '', participantId = 0, returningToGroupQuestion = false;
-let mode = 'solo', pos = 0, answers = [], saved = [], result = null, exampleCount = 0, viewer = 0;
+let participantName = '';
+let mode = 'solo', pos = 0, answers = [], result = null;
 const duo = () => mode === 'duo';
 
 function show(id) {
@@ -1059,11 +1021,7 @@ function finish() {
   $('result-owner').textContent = duo() ? participantName + '’s Work Personality' : 'My Work Patterns result';
   addResultStory();
   $('nuance').textContent = 'Your work style comes from the first six questions. First choices count twice as much as second choices.';
-  $('group-status').textContent = '';
-  for (const id of ['second','compareshow','group-add-own']) $(id).classList.toggle('hidden', !duo());
-  const groupEntry = saved.find(entry => entry.id === participantId);
-  $('group-add-own').disabled = Boolean(groupEntry && groupEntry.result.name === result.name && groupEntry.result.description === result.description);
-  if (duo() && $('group-add-own').disabled) $('group-status').textContent = 'This result is already in the group demo.';
+
   followupIndex = 0;
   followupPicks.length = 0;
   renderFollowup();
@@ -1076,6 +1034,7 @@ function reveal() {
   followupPicks.length = 0;
   $('followup-options').replaceChildren();
   show('result');
+  if (duo()) rooms.offer(result.name);
   playConfetti();
 }
 
@@ -1083,8 +1042,9 @@ const reviewLink = 'https://chatgpt.com/space/page_6351bf37bb2c8191a2efc9ece4417
 const quizPage = window.top === window && /^(https?:)$/.test(location.protocol) ? new URL(location.href) : null;
 const quizLink = quizPage ? new URL(quizPage.pathname,quizPage.origin).href : reviewLink;
 const inviteLink = quizPage ? quizLink + '?mode=group' : reviewLink;
-$('solo').onclick = () => start('solo');
-$('duo').onclick = () => openQuizShare('invite');
+const rooms = friendsRoom('work', name => { participantName = name; start('duo'); });
+$('solo').onclick = () => { rooms.reset(); start('solo'); };
+$('duo').onclick = rooms.open;
 $('next').onclick = () => {
   if (!answers[pos].length) return;
   if (pos === questions.length - 1) finish();
@@ -1097,10 +1057,7 @@ $('next').onclick = () => {
 $('prev').onclick = () => {
   if (!pos) {
     show('home');
-    if (duo()) {
-      openQuizShare('invite', participantName);
-      returningToGroupQuestion = true;
-    }
+    if (duo()) rooms.open();
     return;
   }
   pos--;
@@ -1130,77 +1087,6 @@ $('followup-email').onsubmit = event => {
   reveal();
 };
 
-function createParticipantCard(entry, i) {
-  const card = document.createElement('article');
-  card.className = 'card';
-  const label = document.createElement('p');
-  label.className = 'micro';
-  label.textContent = entry.demo ? `Person ${i + 1} · Simulated example` : entry.name;
-  const heading = document.createElement('h3');
-  heading.className = 'rname';
-  heading.textContent = entry.result.name;
-  const text = document.createElement('p');
-  text.textContent = entry.result.description;
-  card.append(label, heading, text);
-  return card;
-}
-
-function renderGroupResults(listId, countId) {
-  $(countId).textContent = `${saved.length} shared result${saved.length === 1 ? '' : 's'} in this demo`;
-  $(listId).replaceChildren(...saved.map(createParticipantCard));
-  if (!saved.length) {
-    const empty = document.createElement('p');
-    empty.className = 'small';
-    empty.textContent = 'Start a quiz or add a simulated participant to see a result here.';
-    $(listId).append(empty);
-  }
-}
-
-function renderGroupLobby() {
-  renderGroupResults('lobbyresults', 'lobbycount');
-  $('viewerlabel').textContent = viewer === 0
-    ? 'Viewing as yourself.'
-    : 'Viewing as another participant (simulated). The same results appear here.';
-  $('viewas').setAttribute('aria-pressed', String(viewer === 1));
-}
-
-$('groupstart').onclick = () => openQuizShare('invite');
-const demoStyles = ['explorer','supporter','doer','thinker'];
-$('adddemo').onclick = () => {
-  const profile = styles[demoStyles[exampleCount++ % demoStyles.length]];
-  saved.push({result:{name:profile.name, description:profile.desc}, demo:true});
-  renderGroupLobby();
-};
-$('viewas').onclick = () => {
-  viewer = viewer === 0 ? 1 : 0;
-  renderGroupLobby();
-};
-$('returnhome').onclick = () => show('home');
-function backToLobby() {
-  renderGroupLobby();
-  show('lobby');
-}
-$('second').onclick = backToLobby;
-$('backtolobby').onclick = backToLobby;
-$('group-add-own').onclick = () => {
-  const entry = {id:participantId, name:participantName, result:{name:result.name, description:result.description}};
-  saved = [entry, ...saved.filter(other => other.id !== participantId)];
-  $('group-add-own').disabled = true;
-  $('group-status').textContent = 'Your work-style summary was added to this device’s group demo.';
-};
-$('compareshow').onclick = () => {
-  renderGroupResults('comparison','groupcount');
-  $('sharecompare').disabled = !saved.length;
-  show('compare');
-};
-$('sharecompare').onclick = () => {
-  const lines = saved.map((entry,i) => `${entry.demo ? 'Person ' + (i + 1) + ' (simulated)' : entry.name}: ${entry.result.name}`);
-  openQuizShare('group', ['Work Patterns · Group demo', ...lines].join('\n'), saved.some(entry => !entry.demo));
-};
-$('backhome').onclick = () => {
-  saved = [];
-  show('home');
-};
 $('privacy').onclick = () => $('privacymodal').showModal();
 const inviteText = 'Want to try Work Patterns? Choose Try with your friends, enter your name, and share your work style in our chat.';
 let shareKind = 'quiz', groupShareText = '', consentRequired = false, shareData;
@@ -1231,7 +1117,7 @@ function setShareTargets() {
 }
 
 function openQuizShare(kind = 'quiz', text = '', needsConsent = false) {
-  returningToGroupQuestion = false;
+
   shareKind = kind;
   groupShareText = text;
   consentRequired = needsConsent;
@@ -1264,30 +1150,8 @@ function openQuizShare(kind = 'quiz', text = '', needsConsent = false) {
   $('quiz-share-modal').showModal();
   $(kind === 'invite' ? 'group-name' : needsConsent ? 'share-consent' : 'quiz-share-whatsapp').focus();
 }
-$('invitegroup').onclick = () => openQuizShare('invite');
-$('group-name').oninput = event => event.currentTarget.setCustomValidity('');
-$('group-name-form').onsubmit = event => {
-  event.preventDefault();
-  const input = $('group-name');
-  const name = input.value.trim();
-  if (!name) {
-    input.setCustomValidity('Enter your name to start the group quiz.');
-    input.reportValidity();
-    return;
-  }
-  const resume = returningToGroupQuestion && participantName === name;
-  returningToGroupQuestion = false;
-  if (!resume) participantId++;
-  participantName = name;
-  $('quiz-share-modal').close();
-  if (resume) {
-    render();
-    show('quiz');
-    return;
-  }
-  start('duo');
-};
-if (new URLSearchParams(location.search).get('mode') === 'group') openQuizShare('invite');
+
+if (!rooms.active && new URLSearchParams(location.search).get('mode') === 'group') rooms.open();
 $('share-answers').onchange = $('share-consent').onchange = setShareTargets;
 async function copyShare(value, field, success) {
   try {

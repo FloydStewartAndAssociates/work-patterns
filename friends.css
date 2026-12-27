@@ -1,0 +1,18 @@
+#friends, #friends-results { --ink:#32194a; --accent:#63369a; }
+#friends.food, #friends-results.food { --ink:#482015; --accent:#a53612; }
+#friends { box-sizing:border-box; width:min(440px,94vw); max-width:none; max-height:90dvh; margin:auto; padding:22px; border:0; border-radius:24px; background:#fffaf5; color:var(--ink); text-align:left; font:16px/1.45 system-ui,sans-serif; overflow:auto; }
+#friends::backdrop {background:#190c27aa}
+#friends [hidden], #friends-results[hidden] {display:none!important}
+#friends h2,#friends h3 {font:800 21px/1.25 system-ui; color:inherit; margin:14px 0}
+#friends label, #friends small {display:block;margin:14px 0 5px}
+#friends p,#friends small {font:14px/1.45 system-ui;color:inherit}
+#friends button,#friends-results {cursor:pointer;background:var(--accent);color:white;border:0;font:700 15px system-ui;border-radius:24px;padding:10px 14px;min-height:44px;overflow-wrap:anywhere}
+#friends-results {display:block;margin:16px auto}
+#friends .quiet {background:transparent;color:var(--accent)}
+#friends #fr-close {float:right;font-size:24px;padding:0;width:44px}
+#friends .fr-row {display:flex;gap:6px}
+#friends input {min-width:0;width:0;flex:1;padding:8px;border:1px solid #ac9eb0;border-radius:10px;font:16px system-ui;background:white;color:inherit}
+#friends ul {list-style:none;margin:0;padding:0}
+#friends li {padding:10px 0;border-top:1px solid #ddd;overflow-wrap:anywhere}
+#friends strong {display:block}
+#friends #fr-add {margin-top:16px;max-width:100%}
