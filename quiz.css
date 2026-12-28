@@ -66,3 +66,26 @@
 #quiz .controls { margin-top: 14px; flex-wrap: wrap; gap: 4px 16px; }
 #quiz .secondary, #result .secondary { min-height: 44px; color: var(--purple); }
 #quiz .hint { color: var(--muted); }
+
+#quiz, #result { min-height: 100svh; }
+.quiz-shell { width: min(1500px, calc(100% - clamp(32px, 9vw, 180px))); }
+.quiz-reaction {
+  margin: 0;
+  padding: .9rem 1rem;
+  border-inline-start: 3px solid var(--pink);
+  background: var(--surface, #fff);
+  color: var(--purple);
+}
+#quiz .controls .primary { min-height: 48px; }
+#quiz button:disabled { opacity: .55; }
+@media (min-width: 900px) {
+  .quiz-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    gap: clamp(16px, 3vw, 50px);
+    align-items: start;
+  }
+  .quiz-progress { grid-column: 1 / -1; }
+  .quiz-heading, #quiz .controls { margin: 0; }
+  .quiz-reaction, #quiz .controls { grid-column: 2; }
+}
