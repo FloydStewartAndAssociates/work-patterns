@@ -79,10 +79,10 @@ function friendsRoom(quiz, startQuiz) {
       return li;
     }));
   }
-  async function sync(action, poll=false) {
+  async function sync(action, poll=false, retries=0) {
     stop();
     const current = request = new AbortController();
-    const timeout = setTimeout(()=>current.abort(),10000);
+    const timeout = setTimeout(()=>current.abort(),action === 'create' ? 25000 : 12000);
     if (!poll) el('status').textContent = 'Connecting…';
     el('retry').hidden = true;
     el('add').disabled = el('remove').disabled = true;
@@ -93,7 +93,7 @@ function friendsRoom(quiz, startQuiz) {
         body:JSON.stringify({quiz,room,owner,action,...(action==='publish'?{name:el('name').value,type:pending}:{})})});
       if (response.status===410) throw Error('Room expired or unavailable. Leave to start a new room.');
       if (response.status===409) throw Error('This room has reached 20 results.');
-      if (!response.ok) throw Error();
+      if (!response.ok) throw Object.assign(new Error(), {status:response.status});
       const data = await response.json();
       if (request!==current) return;
       render(data);
@@ -101,6 +101,13 @@ function friendsRoom(quiz, startQuiz) {
       if (!document.hidden && dialog.open) timer = setTimeout(()=>sync('read',true),6000);
     } catch (err) {
       if (request!==current) return;
+      // Only repeat reads. A lost response may already have created a room or saved a result.
+      const transient = current.signal.aborted || err instanceof TypeError || err.status >= 500;
+      if (action === 'read' && transient && retries < 2 && dialog.open && !document.hidden) {
+        el('status').textContent = 'Connection interrupted. Reconnecting…';
+        timer = setTimeout(() => sync('read', false, retries + 1), 1500 * (retries + 1));
+        return;
+      }
       el('status').textContent = err.message?.startsWith('Room') || err.message?.startsWith('This room')
         ? err.message : 'Unable to sync. Retry to refresh, or close to continue privately.';
       el('retry').hidden = !api;

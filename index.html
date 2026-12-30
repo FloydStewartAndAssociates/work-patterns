@@ -458,8 +458,87 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-width:640px){#progress{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0 16px;height:auto}}
 </style><meta name="rooms-api" content="https://fsaa-quiz-rooms.loydie319.workers.dev/rooms">
 <link rel="stylesheet" href="friends.css">
-<script src="friends.js"></script>
-</head>
+<script src="friends.js?v=retry1"></script>
+<script>
+if(['localhost','127.0.0.1'].includes(location.hostname)){
+ const local=document.createElement('script')
+ local.src='/signup.js'
+ Object.assign(local.dataset,{'brand': 'work-patterns', 'form': 'followup-email', 'note': 'updates-note'})
+ document.addEventListener('DOMContentLoaded',()=>document.body.append(local),{once:true})
+}else document.addEventListener('DOMContentLoaded',()=>{
+(async function subscription(){
+ const api='https://fsaa-subscriptions.loydie319.workers.dev'
+ const specs=[
+ ['followup-email','updates-note','work-patterns'],
+ ['resultEmailForm','emailPreviewNote','everyday-food-study'],
+ ['signup','status','snapshotcv-promo'],
+ ['updates','notice','lwc-promo']
+ ]
+ const spec=specs.find(([id])=>document.getElementById(id)?.tagName==='FORM')
+ if(!spec)return
+ const [id,note,brand]=spec,form=document.getElementById(id),msg=document.getElementById(note)
+ const input=form.querySelector('[type=email]'),button=form.querySelector('button')
+ let check=form.querySelector('[type=checkbox]')
+ if(!check){
+  const label=document.createElement('label')
+  check=document.createElement('input');check.type='checkbox';check.required=true
+  label.append(check);form.prepend(label)
+ }
+ const label=check.closest('label')
+ label.style.cssText='display:flex;align-items:flex-start;gap:10px;line-height:1.5;text-align:left;margin:12px 0;cursor:pointer'
+ check.style.cssText='flex:none;width:18px;height:18px;margin:3px 0;padding:0;appearance:auto'
+ msg.setAttribute('role','status')
+ input.disabled=button.disabled=check.disabled=true
+ form.onsubmit=e=>e.preventDefault()
+ msg.textContent='Checking email availability…'
+ const embedded=self.origin==='null'&&parent!==self
+ async function request(path,body){
+  if(embedded)return new Promise((resolve,reject)=>{
+   const channel=new MessageChannel()
+   const timer=setTimeout(()=>{channel.port1.close();reject()},15000)
+   channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)}
+   parent.postMessage({type:'subscription',path,body},'https://floydstewartandassociates.github.io',[channel.port2])
+  })
+  const r=await fetch(api+path,{signal:AbortSignal.timeout(14000),...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
+  return r.json()
+ }
+ try{
+  const config=await request('/config')
+  if(!config?.consent?.[brand])throw Error()
+  label.replaceChildren(check,config.consent[brand])
+  input.disabled=button.disabled=check.disabled=false
+  msg.textContent='Confirm by email to join. Unsubscribe at any time.'
+  const privacy=document.createElement('details')
+  privacy.innerHTML='<summary>Email privacy notice</summary><p>Floyd Stewart &amp; Associates stores your address and consent history in Cloudflare D1. Resend delivers email. Quiz answers are separate. We keep opt-out records to honour your choice. For help contact marketing@floydstewartandassociates.co.uk.</p>'
+  form.append(privacy)
+  form.onsubmit=async e=>{
+   e.preventDefault()
+   if(button.disabled||!check.checked||!form.reportValidity())return
+   button.disabled=true
+   msg.textContent='Requesting email…'
+   try{
+    const result=await request('/signup',{brand,email:input.value,consent:true,version:config.version})
+    if(!result?.ok)throw Error()
+    form.reset()
+    msg.textContent='Check your inbox for a confirmation or preferences link.'
+    if(typeof reveal==='function'&&form.getClientRects().length){
+     if(brand==='everyday-food-study')studyOpted=true
+     reveal()
+     const notice=document.createElement('p')
+     notice.setAttribute('role','status');notice.textContent=msg.textContent
+     document.querySelector('#result').prepend(notice)
+     setTimeout(()=>notice.remove(),10000)
+    }
+   }catch{msg.textContent='Could not verify your request. Please try again later.'}
+   finally{button.disabled=false}
+  }
+ }catch{
+  label.hidden=true;label.style.display='none'
+  msg.textContent='Email sign-ups are paused. You can continue without signing up.'
+ }
+})()
+},{once:true})
+</script></head>
 <body>
 <header class="top">
   <div class="shell">
@@ -528,14 +607,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <legend id="followup-question" tabindex="-1"></legend>
             <div id="followup-options"></div>
           </fieldset>
-          <form id="followup-email" hidden aria-labelledby="followup-email-title">
+          <form onsubmit="return false" id="followup-email" hidden aria-labelledby="followup-email-title">
             <h3 id="followup-email-title" tabindex="-1">Be among the first to hear more</h3>
             <p>We’re exploring new ways to help people share their skills and experiences. Leave your email if you’d like occasional updates from Work Patterns.</p>
             <label class="micro" for="updates-address">Email address</label>
             <input class="field" id="updates-address" type="email" autocomplete="off" placeholder="you@example.com" aria-describedby="updates-note" required>
             <label class="updates-consent"><input type="checkbox" required> <span>I’d like to receive occasional updates from Work Patterns.</span></label>
             <button class="btn" type="submit">Keep me in the loop</button>
-            <p class="small" id="updates-note">Draft preview. Use a test email. We clear it and send nothing.</p>
+            <p class="small" id="updates-note">Email updates are optional.</p>
           </form>
           <div class="buttons followup-nav">
             <button class="btn link" id="backtoquiz">Back</button>
@@ -600,7 +679,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </footer>
 <dialog id="privacymodal" aria-labelledby="privacy-title">
   <h2 id="privacy-title">About this draft</h2>
-  <p>Answers stay on this page during your visit. The optional answers are cleared when you open your result. The email preview clears the address and sends nothing.</p>
+  <p>Answers stay on this page during your visit. The optional answers are cleared when you open your result. Optional email requests are stored separately from quiz answers. Confirm before receiving updates.</p>
   <p>Only your nickname and result are shared with your room if you choose to share. Rooms expire after 24 hours.</p>
   <p>Work Patterns is a short reflection. Its results are for personal use and conversation.</p>
 <p class="small"><strong>Version history</strong><br>v0.12 DRAFT — centred homepage and engagement quiz.<br>v0.13 DRAFT — plain-language questions and the first silhouette draft.<br>v0.14 DRAFT — realistic silhouettes, integrated quiz layout and a more personal reveal.<br>v0.15 DRAFT — answer-specific gestures, revised result writing and a single WhatsApp sharing step.<br>v0.16 DRAFT — Share quiz menu for WhatsApp, Instagram, Messenger and copying the link.<br>v0.17 DRAFT — round app icons in the Share quiz menu and a Messages option.<br>v0.18 DRAFT — group entry and quiz sharing in one home-screen pop-up.<br>v0.19 DRAFT — group mode opens directly to sharing options.<br>v0.20 DRAFT — clearer hero choices, an email invitation and an explicit skip on the email step.<br>v0.21 DRAFT — short, plain-English reactions for one answer or two.<br>v0.22 DRAFT — more personal reactions in everyday English.<br>v0.23 DRAFT — updated hero buttons and question 2’s reaction about welcoming people.<br>v0.24 DRAFT — visible email field, a skip link below and clearer wording on saving a copy.<br>v0.25 DRAFT — numbered question progress and updated colours, gradients and button styles.<br>v0.26 DRAFT — result card, confetti, shared app picker and Story image.<br>v0.27 DRAFT — answer highlights, a strength for each work style and a small next step.<br>v0.28 DRAFT — simplified the email step.<br>v0.29 DRAFT — work-style descriptions, strengths and weaknesses.<br>v0.30 DRAFT — free result first, with an optional deeper breakdown.<br>v0.31 DRAFT — answer-based work plan before the free reveal.<br>v0.32 DRAFT — short reveal transition and three optional questions before results.<br>v0.33 DRAFT — optional email opt-in preview at step three.<br>v0.34 DRAFT — revised email invitation and button copy.<br>v0.35 DRAFT — updated quiz questions, scoring and Group Mode name entry.<br>v0.36 DRAFT — visible first and second choices on work-style questions.<br>v0.37 DRAFT — updated waiting copy and larger, more detailed results.<br>v0.38 DRAFT — personality-first result layout and answer-by-answer explanations.<br>v0.39 DRAFT — restored result hero and clarified answer choices.<br>v0.40 DRAFT — compact results with larger text. Internal review, approval pending.</p>
@@ -1082,10 +1161,7 @@ $('followup-next').onclick = () => {
   renderFollowup();
   if (followupIndex < followups.length) $('followup-question').focus();
 };
-$('followup-email').onsubmit = event => {
-  event.preventDefault();
-  reveal();
-};
+
 
 $('privacy').onclick = () => $('privacymodal').showModal();
 const inviteText = 'Want to try Work Patterns? Choose Try with your friends, enter your name, and share your work style in our chat.';
