@@ -617,7 +617,7 @@ if(['localhost','127.0.0.1'].includes(location.hostname)){
             <label class="updates-consent"><input type="checkbox" required> <span>I’d like to receive occasional updates from Work Patterns.</span></label>
             <button class="btn" type="submit">Keep me in the loop</button>
             <p class="small" id="updates-note">Email updates are optional.</p>
-          </form>
+          <button type="button" class="fs-privacy" aria-haspopup="dialog" aria-controls="fs-policy">Privacy policy</button></form>
           <div class="buttons followup-nav">
             <button class="btn link" id="backtoquiz">Back</button>
             <button class="btn" id="followup-next" disabled>Next</button>
@@ -676,7 +676,7 @@ if(['localhost','127.0.0.1'].includes(location.hostname)){
 <footer class="foot">
   <div class="shell">
 <span>Work Patterns · v0.40 DRAFT — Approval Pending · 23 December 2026 · FSaA Marketing Department</span>
-    <button class="btn link" id="privacy">About this draft and your privacy</button>
+    <button class="btn link" id="privacy">About this draft</button><button type="button" class="fs-privacy" aria-haspopup="dialog" aria-controls="fs-policy">Privacy policy</button>
   </div>
 </footer>
 <dialog id="privacymodal" aria-labelledby="privacy-title">
@@ -1333,6 +1333,43 @@ async function downloadStory() {
   }
 }
 $('share-story').onclick = downloadStory;
+</script>
+<style>
+button.fs-privacy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:auto;padding:6px 4px;background:transparent;color:inherit;border:0;box-shadow:none;font:600 14px/1.4 system-ui;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#fs-policy{margin:auto;position:fixed;inset:0;box-sizing:border-box;width:min(600px,94vw);height:auto;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:none;border-radius:18px;background:#fff;color:#252033;padding:0;text-align:left;box-shadow:0 10px 60px #16062240;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+#fs-policy:not([open]){display:none}
+#fs-policy[open]{display:block}
+#fs-policy::backdrop{background:#160822aa}
+#fs-policy .policy-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 5%;background:white;border-bottom:1px solid #ddd}
+#fs-policy .policy-body{padding:4px 5% 20px}
+#fs-policy :is(h2,h3,p,a){font:inherit;color:inherit;letter-spacing:normal;text-transform:none;max-width:none;line-height:1.55;text-align:left;margin:12px 0}
+#fs-policy h2{font-size:21px;font-weight:750;margin:0}
+#fs-policy h3{font-size:18px;font-weight:700;margin:24px 0 4px}
+#fs-policy a{color:#553090;text-decoration:underline;overflow-wrap:anywhere;white-space:normal}
+#fs-policy button{font:600 15px system-ui;color:white;background:#352048;border:0;border-radius:24px;padding:10px 16px;width:auto;min-height:44px;cursor:pointer}
+</style>
+<dialog id="fs-policy" aria-labelledby="fs-policy-title">
+<div class="policy-head"><h2 id="fs-policy-title">Privacy policy</h2><button type="button" autofocus>Close</button></div>
+<div class="policy-body"><p><strong>Work Patterns</strong> · 1 January 2027 · Review draft</p>
+<p>Floyd Stewart &amp; Associates is responsible for your personal information on this site.</p>
+<h3>Try with Friends</h3>
+<p>Individual answers stay on the quiz page. If you choose to share, Cloudflare hosts your nickname, result type and a participant identifier. Anyone with the room link can see shared nicknames and results. Use a nickname and share privately. You can remove your result. Rooms expire 24 hours after creation. This tab uses session storage to recognise your entry.</p><h3>Optional email updates</h3>
+<p>You can use this site without signing up. If you opt in, we use your consent to send updates for the brand you selected. We keep your email, brand, consent wording, dates and status in Cloudflare D1, separate from quiz answers. Resend delivers the emails. The form checks availability with Cloudflare before you sign up.</p>
+<p>Confirm within 24 hours. New unconfirmed records are scheduled for hourly cleanup after expiry. You can withdraw consent at any time using the unsubscribe link or by contacting us. If a link expires, request a fresh one using the same form. Authorised staff can export active subscriptions.</p>
+<p>We keep your subscription while you are signed up. We retain consent history and opt-out records as needed to document your choice and prevent unwanted mail. We use short-lived request counters to limit abuse.</p><h3>Hosting and site operation</h3>
+<p>GitHub Pages hosts this site. Our hosting providers receive connection details such as IP address, browser and request time to serve pages and prevent misuse. We rely on our legitimate interests in running a reliable site and protecting it from abuse.</p><h3>Your choices and rights</h3>
+<p>Contact <a href="mailto:marketing@floydstewartandassociates.co.uk">marketing@floydstewartandassociates.co.uk</a> to ask for access, correction, deletion, restriction or a portable copy of your data, or to object to processing. These rights depend on the circumstances. You can also complain to the UK Information Commissioner’s Office at ico.org.uk.</p>
+</div></dialog>
+<script>
+(() => {
+  const policy = document.getElementById('fs-policy');
+  policy.querySelector('button').onclick = () => policy.close();
+  document.addEventListener('click', event => {
+    if (!event.target.closest('button.fs-privacy')) return;
+    policy.showModal();
+    policy.scrollTop = 0;
+  });
+})();
 </script>
 </body>
 </html>
